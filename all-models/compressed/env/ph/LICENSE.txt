@@ -1,0 +1,3 @@
+Models from Poly Haven (polyhaven.com), CC0 1.0 - free for commercial use incl. YouTube monetisation, no attribution required
+(credit appreciated: "Models by Poly Haven (polyhaven.com)"). Downloaded 2026-12 from api.polyhaven.com at 1k; textures reduced to 512 px diffuse only
+(the toon renderer uses base colour only). Authors are listed per asset on polyhaven.com/a/<name>.
