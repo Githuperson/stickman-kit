@@ -1,0 +1,4 @@
+Kenney Impact Sounds, RPG Audio and Music Jingles - created by Kenney Vleugels (kenney.nl).
+License: Creative Commons Zero (CC0 1.0): free for personal, educational and commercial use incl. YouTube monetisation, no attribution required
+(credit appreciated: "Sounds by Kenney, kenney.nl"). Source pages: https://kenney.nl/assets/impact-sounds, /rpg-audio, /music-jingles.
+Files here were taken unmodified from a public GitHub mirror (kapishdima/soundcn); verify against the kenney.nl pages if in doubt.

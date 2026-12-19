@@ -1,0 +1,36 @@
+# cartoon-short-kit v3
+Audio in, finished vertical cartoon short out. **2D bean-head cards in an inked, painted 3D world** (three.js r160 in headless
+Chromium, CPU WebGL, no GPU), with a synthesized music bed and SFX at half the voice level. 1080x1920, 30 fps.
+
+## What is new in v3
+- **2D puppet driven by 3D mocap** (`engine/puppet.js`): a hidden Quaternius skeleton plays 46 CC0 clips (walk, dance, interact, idle-talking,
+  torch, sword, sit...). Only bone directions are projected onto the flat card's arms and legs, so the character stays a cartoon card.
+  `const o = Puppet.opts([['Walk_Loop', f/30, 1]], {view: 70}); R(T,'civA',{...o, expr:'smile'}, pos)`
+- **Story-built worlds from CC0 building kits**: export `buildWorld(E)` and `updateWorld(f, state)` from `story.js` and the engine builds your world
+  from glTF models (`E.env.load/place`, toon-shaded + inked) instead of the bridge demo. 25 KayKit buildings ship in `lib/env/kk/`;
+  `ASSETS_CATALOG.md` lists ~1,400 more CC0 models (Kenney, Quaternius, KayKit).
+- **Asset library** (all CC0, ~500 models + 12 animated animals + 87 mocap clips; see `lib/env/INDEX.md` for names and scales): house interiors (`hi`, `ph`), tavern/market props (`props`), modular village (`mv`), stylized nature (`nat`), downtown city (`city`), KayKit buildings (`kk`), animals (`lib/animals`, 3D rigs for the world: cows, horses, dogs, deer...). `tools/obj2glb` converts OBJ-only packs.
+- **Interiors and props** (`lib/env/ph/`, 37 Poly Haven CC0 models: dining table/chairs, beds, shelves, clocks, chandelier, lantern, stove, fire pit, doors, gates, rocks, a rat). They are photo-scanned, but the toon + ink passes make them match the cartoon look. `example/interior/room.js` builds a furnished room (scale props x1.3 so they fit a 2.25 m card). Poly Haven also has HDRIs/textures and ambientCG has surfaces (both CC0) for future additions.
+- **Real SFX library** (`lib/sfx/`, 232 Kenney CC0 recordings: 130 impacts/footsteps on 5 surfaces, 52 RPG foley - doors, creaks, books, cloth, coins, metal, knives - and 50 short jingles). `audio.py` has a `sample(name, pitch)` helper that decodes, peak-normalises and re-pitches them; layer them under/over the synths. Index with durations: `lib/sfx/index.json`.
+- **mix.py**: the audio rule as code. Music = 50 % of voice (gated RMS, -6.0 dB), SFX = 50 % with peaks <= 0.7x voice peak, one linear gain + peak limiter, no ducking.
+- **words2phrases.py**: use TTS word timestamps (ElevenLabs returns them) instead of timing.py / whisper.
+- **Parallel render is opt-in**: `WORKERS=4 node render.mjs ...` (default 1 - 4 workers were reported to glitch).
+- New cast bits: `hold` props (lantern, notebook), outfits `mayor`, `keeper`, face `tired`.
+- Example `example/wishing-well/` (25 s, 11 shots, original story) alongside the original `example/soldier/`.
+
+## Layout
+`engine/` renderer, cards, motion, puppet | `lib/` three.js, loaders, puppet skeleton + clips, KayKit buildings (all licences CC0/MIT) |
+`tools/` setup.sh, render.mjs, sheet.py, mix.py, finish.sh, timing.py, words2phrases.py | `example/` two finished stories | `vendor/toon.ts` Pen library (MIT).
+
+## Quick start
+```
+bash tools/setup.sh ~/shorts/my-short            # copies engine + assets, builds toon.js
+cd ~/shorts/my-short
+python3 words2phrases.py words.json              # or: python3 timing.py voice.mp3 script.txt --out work
+# edit web/story.js (shots, cameras, buildWorld, actors) and audio.py (cue table)
+node render.mjs stills/a "5,40,90"; python3 sheet.py stills/a stills/sheet_a.jpg     # look check
+node render.mjs frames "0-<N-1>"                 # ~1.5 s/frame at 1080x1920 on 1 core
+python3 audio.py && python3 mix.py voice.mp3 music.wav sfx.wav && bash finish.sh "Title"
+```
+Credits: three.js (MIT); Quaternius Universal Base Characters + Universal Animation Library (CC0); KayKit Medieval Builder (CC0);
+toon.ts from mromidev/claude-animated-shorts (MIT). See CHANGES.md for the engineering log.
