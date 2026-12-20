@@ -70,7 +70,7 @@ export const romanFront = (p, key, opts = {}) => {
   const torsoL = O.stout ? 1.12 : 1.08, legsL = 1.38, sole = 975;
   const torsoBot = sole - legsL * HH - bob * HH, chin = torsoBot - torsoL * HH, hc = chin - H.b, hipY = torsoBot - 0.12 * HH;
   const thick = thickAngle(light), ow = 5 * u, cx = 300;
-  const legCol = mix(O.tunic, INK, 0.62), armCol = mix(O.tunic, INK, 0.5);
+  const WR = O.wear || {}, legCol = WR.pants ?? mix(O.tunic, INK, 0.62), armCol = WR.sleeve ?? mix(O.tunic, INK, 0.5);
   const helmet = !!O.helmet && !nohelmet, old = O.helmet === "old";
   p.rot = null;
   // ---- cape behind everything ----
@@ -78,6 +78,7 @@ export const romanFront = (p, key, opts = {}) => {
     const cp = [[cx - 0.48 * W, chin + 0.08 * HH], [cx + 0.48 * W, chin + 0.08 * HH], [cx + 0.62 * W, sole - 0.55 * HH], [cx + 0.2 * W, sole - 0.45 * HH], [cx - 0.2 * W, sole - 0.5 * HH], [cx - 0.62 * W, sole - 0.55 * HH]];
     p.gradFill(cp, O.cape, mul(O.cape, [0.6, 0.6, 0.7]), light); p.inkRing(cp, ow * 0.8, thick);
   }
+  for (const n of wearList(WR, 'back')) wearDraw(p, n, cx + 3 * u * facing, chin, 2 * ((0.4 * W) / 1.06 * (O.stout ? 1.12 : 1)));
   // ---- legs ----
   const dress = !!O.dress;
   for (const side of [-1, 1]) {
@@ -143,7 +144,7 @@ export const romanFront = (p, key, opts = {}) => {
     p.gradFill(dp, O.dress, mul(O.dress, SH_CLOTH), light); p.inkRing(dp, ow, thick);
   }
   // skirt / pteruges below the torso
-  if (!dress) {
+  if (!dress && !WR.torso && !WR.robe) {
     const sk = [[tcx - 0.92 * T.a, torsoBot - 0.2 * HH], [tcx + 0.92 * T.a, torsoBot - 0.2 * HH], [tcx + 1.0 * T.a, torsoBot + 0.3 * HH], [tcx - 1.0 * T.a, torsoBot + 0.3 * HH]];
     p.gradFill(sk, O.tunic, mul(O.tunic, SH_CLOTH), light); p.poly(sk, null, ow * 0.8);
     if (O.armor) for (let i = -3; i <= 3; i++) { const x = tcx + i * 0.27 * T.a, st = [[x - 9 * u, torsoBot - 0.05 * HH], [x + 9 * u, torsoBot - 0.05 * HH], [x + 9 * u, torsoBot + 0.22 * HH], [x - 9 * u, torsoBot + 0.22 * HH]]; p.poly(st, old ? "#5e4632" : LEATHER, 1.6 * u); }
@@ -173,6 +174,7 @@ export const romanFront = (p, key, opts = {}) => {
     p.poly(sp, old ? "#9a9384" : "#c5ccd3", 1.8 * u);
   }
   if (O.moss) {/* reserved */}
+  { const ta = (0.4 * W) / 1.06 * (O.stout ? 1.12 : 1); for (const sl of ['torso', 'robe', 'over']) for (const n of wearList(WR, sl)) wearDraw(p, n, tcx, chin, 2 * ta); }
   for (const a of arms) if (a.front) drawArm(a);
   if (opts.hold) { // prop in the hand: { kind: 'lantern' | 'notebook', side: 'L' | 'R' }
     const hd = opts.hold, [hx, hy] = arms[hd.side === 'L' ? 0 : 1].pts[2];
@@ -221,8 +223,8 @@ export const romanFront = (p, key, opts = {}) => {
     p.band([[cx - H.a * 1.05, bandY], [cx + H.a * 1.05, bandY]], old ? "#a88a4a" : BRASS, 7 * u, 1.8 * u, "round");
     p.poly(rrect(cx - 4 * u, bandY - 0.55 * H.b, cx + 4 * u, bandY - 3 * u, 2 * u), old ? "#a88a4a" : BRASS, 1.5 * u);
     cheeks(p, H, cx, hc, light, ow, old, u);
-  } else if (O.cap) hatOn(p, { hat: "cap", cap: O.cap, jacket: O.tunic }, hp, H, cx, hc, light, seed, facing, false);
-  else if (O.hair) hatOn(p, { hat: "hair", hair: O.hair, jacket: O.tunic }, hp, H, cx, hc, light, seed, facing, false);
+  } else if (WR.hat) { /* garment image replaces the built-in cap / hair */ } else if (O.cap) hatOn(p, { hat: "cap", cap: O.cap, jacket: O.tunic }, hp, H, cx, hc, light, seed, facing, false);
+  else if (O.hair && !WR.hat) hatOn(p, { hat: "hair", hair: O.hair, jacket: O.tunic }, hp, H, cx, hc, light, seed, facing, false);
   else if (O.helmet && nohelmet) { // bald old head with white side tufts
     for (const s of [-1, 1]) p.ell(cx + s * 0.9 * H.a, hc - 0.1 * H.b, 0.22 * H.a, 0.3 * H.b, "#f4f1ea", 3 * u);
   }
@@ -234,6 +236,7 @@ export const romanFront = (p, key, opts = {}) => {
   }
   faceFront(p, cx, hc, W, expr, facing, look, lid, helmet, skin, O.beard ? O.beard : O.moustache, !!O.stout);
   if (O.brows) for (const s of [-1, 1]) p.ell(cx + 7 * u * facing + s * 14 * u, hc - 20 * u, 11 * u, 5 * u, O.brows, 2 * u);
+  for (const sl of ['face', 'hat']) for (const n of wearList(WR, sl)) wearDraw(p, n, cx, hc, W);
   if (O.beard) { // re-draw the mouth over the beard for open mouths
     if (expr === "shock" || expr === "snore") p.ell(cx + 8 * u * facing, hc + 22 * u, 6 * u, 7 * u, "#5a1e28", 2 * u);
   }

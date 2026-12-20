@@ -34,3 +34,8 @@ python3 audio.py && python3 mix.py voice.mp3 music.wav sfx.wav && bash finish.sh
 ```
 Credits: three.js (MIT); Quaternius Universal Base Characters + Universal Animation Library (CC0); KayKit Medieval Builder (CC0);
 toon.ts from mromidev/claude-animated-shorts (MIT). See CHANGES.md for the engineering log.
+
+## Wardrobe (clothes as images)
+60 ready-made garments are PNG layers in `lib/wear/` (see `lib/wear/CATALOG.md`, preview `docs/wardrobe_dressup.jpg`). In `story.js` `buildWorld(E)`: `await window.wearLoad(['uniform_red','cap_officer_blue'])` (or `'all'`), then give an outfit `wear: { torso:'uniform_red', hat:'cap_officer_blue', face:['headset_black'] }` (slots: `back, torso, robe, over, hat, face`; `sleeve`/`pants` = hex colours for the limbs). Make new garments or your own artwork decals with `node tools/wardrobe/gen.mjs spec.json lib/wear` (spec format: `tools/wardrobe/wardrobe.json`). Only original or properly licensed images as decals; no real brands.
+
+**Clothes for any video:** `node tools/wardrobe/outfit.mjs captain "dark blue uniform with gold star patch, black peaked cap with gold crest, round glasses, red scarf"` paints those garments and prints the `wear:` line to paste into the character. Add `--ref frame.jpg` to take unnamed colours from a reference frame. For anything it can't express, write a spec (`tools/wardrobe/wardrobe.json` format) and run `tools/wardrobe/gen.mjs`.

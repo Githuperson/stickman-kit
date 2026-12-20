@@ -291,7 +291,7 @@ env.place = (key, { x = 0, y = 0, z = 0, ry = 0, s = 1, tint = null } = {}) => {
   o.position.set(x, y, z); o.rotation.y = ry; o.scale.setScalar(s); scene.add(o); env.placed.push(o); return o;
 };
 env.clear = () => { for (const o of env.placed) scene.remove(o); env.placed.length = 0; };
-window.env = env; window.THREE = THREE; window.scene = scene; window.toon = toon;
+window.env = env; window.THREE = THREE; window.scene = scene; window.toon = toon; window.wearLoad = T.wearLoad;
 // ---------- cards ----------
 const CW = 1200, CH = 2000, CM = 2.25; // canvas px, card height in metres (design 600x1000 -> 2.25 m)
 const cardGeo = new THREE.PlaneGeometry(CM * 0.6, CM); cardGeo.translate(0, CM / 2 - CM * 0.025, 0);

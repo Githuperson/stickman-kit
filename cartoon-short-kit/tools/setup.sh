@@ -12,6 +12,6 @@ cp "$KIT/example/$EX/audio.py" "$P/audio.py"       # starting point: rewrite the
 cp "$KIT"/tools/*.mjs "$KIT"/tools/*.py "$KIT"/tools/finish.sh "$P/"
 # toon base: the Pen / head / face library (MIT, mromidev/claude-animated-shorts), types stripped with Node's built-in stripper
 node -e "const m=require('node:module'),fs=require('fs');fs.writeFileSync('$P/web/toonbase.js',m.stripTypeScriptTypes(fs.readFileSync('$KIT/vendor/toon.ts','utf8'),{mode:'transform'}))"
-cat "$P/web/toonbase.js" "$P/web/roman.js" > "$P/web/toon.js"
+cat "$P/web/toonbase.js" "$P/web/wear.js" "$P/web/roman.js" > "$P/web/toon.js"
 mkdir -p "$P/node_modules"; [ -e "$P/node_modules/playwright" ] || ln -sf "$(npm root -g)/playwright" "$P/node_modules/playwright"
-echo "ready: $P   (after editing the cast: cat web/toonbase.js web/roman.js > web/toon.js)"
+echo "ready: $P   (after editing the cast: cat web/toonbase.js web/wear.js web/roman.js > web/toon.js)"

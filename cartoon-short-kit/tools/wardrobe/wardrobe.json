@@ -1,0 +1,470 @@
+[
+ {
+  "name": "uniform_red",
+  "kind": "uniform",
+  "desc": "crew uniform, red, chest patch + name tag",
+  "main": "#c93a38",
+  "trim": "#f4f1ea",
+  "emblem": "circle",
+  "accent": "#f4c542",
+  "pocket": true
+ },
+ {
+  "name": "uniform_yellow",
+  "kind": "uniform",
+  "desc": "crew uniform, yellow, chest patch + name tag",
+  "main": "#f2c230",
+  "trim": "#2a2430",
+  "emblem": "star",
+  "accent": "#c93a38",
+  "pocket": true
+ },
+ {
+  "name": "uniform_purple",
+  "kind": "uniform",
+  "desc": "crew uniform, purple, chest patch + name tag",
+  "main": "#7b4fc4",
+  "trim": "#f4f1ea",
+  "emblem": "chevron",
+  "accent": "#f4c542",
+  "pocket": true
+ },
+ {
+  "name": "uniform_blue",
+  "kind": "uniform",
+  "desc": "crew uniform, blue, chest patch + name tag",
+  "main": "#3b6fc4",
+  "trim": "#f4f1ea",
+  "emblem": "circle",
+  "accent": "#f4f1ea",
+  "pocket": true
+ },
+ {
+  "name": "uniform_green",
+  "kind": "uniform",
+  "desc": "crew uniform, green, chest patch + name tag",
+  "main": "#3f9a5a",
+  "trim": "#f4f1ea",
+  "emblem": "cross",
+  "accent": "#f4f1ea",
+  "pocket": true
+ },
+ {
+  "name": "uniform_black",
+  "kind": "uniform",
+  "desc": "crew uniform, black, chest patch + name tag",
+  "main": "#2c2f3a",
+  "trim": "#f4c542",
+  "emblem": "star",
+  "accent": "#f4c542",
+  "pocket": true
+ },
+ {
+  "name": "labcoat_white",
+  "kind": "labcoat",
+  "desc": "white lab coat, buttons, pocket pen, badge on lanyard",
+  "main": "#f6f4ef"
+ },
+ {
+  "name": "labcoat_blue",
+  "kind": "labcoat",
+  "desc": "blue-trim lab coat",
+  "main": "#e9eef7",
+  "inner": "#2f4a8a",
+  "lanyard": "#3b6fc4"
+ },
+ {
+  "name": "cap_officer_blue",
+  "kind": "officer_cap",
+  "desc": "peaked officer cap with badge",
+  "main": "#2a4a8a",
+  "trim": "#1b2d5a",
+  "emblem": "crest",
+  "accent": "#e6c068"
+ },
+ {
+  "name": "cap_officer_black",
+  "kind": "officer_cap",
+  "desc": "black peaked cap, gold crest",
+  "main": "#26232e",
+  "trim": "#e6c068",
+  "emblem": "crest",
+  "accent": "#e6c068"
+ },
+ {
+  "name": "cap_brown_gold",
+  "kind": "cap",
+  "desc": "brown cap with gold insignia",
+  "main": "#8a5a3c",
+  "emblem": "star",
+  "accent": "#e6c068"
+ },
+ {
+  "name": "cap_kid_red",
+  "kind": "cap",
+  "desc": "red kid cap",
+  "main": "#e2453c",
+  "emblem": "circle",
+  "accent": "#f4f1ea"
+ },
+ {
+  "name": "cap_blue",
+  "kind": "cap",
+  "desc": "plain blue cap",
+  "main": "#3b6fc4"
+ },
+ {
+  "name": "headset_black",
+  "kind": "headset",
+  "desc": "comms headset with mic boom",
+  "main": "#2f3340",
+  "accent": "#4aa3ff"
+ },
+ {
+  "name": "robe_blue",
+  "kind": "robe",
+  "desc": "floor-length court robe, blue, crossed collar + sash",
+  "main": "#2f4a8a",
+  "trim": "#16213f",
+  "accent": "#d9a845",
+  "sash": "#d9a845"
+ },
+ {
+  "name": "robe_black",
+  "kind": "robe",
+  "desc": "floor-length court robe, black, crossed collar + sash",
+  "main": "#26232e",
+  "trim": "#7a2230",
+  "accent": "#d9a845",
+  "sash": "#d9a845"
+ },
+ {
+  "name": "robe_green",
+  "kind": "robe",
+  "desc": "floor-length court robe, green, crossed collar + sash",
+  "main": "#3f7a52",
+  "trim": "#1f3b2a",
+  "accent": "#d9a845",
+  "sash": "#d9a845"
+ },
+ {
+  "name": "robe_red",
+  "kind": "robe",
+  "desc": "floor-length court robe, red, crossed collar + sash",
+  "main": "#a8282e",
+  "trim": "#5a1219",
+  "accent": "#d9a845",
+  "sash": "#d9a845"
+ },
+ {
+  "name": "robe_purple",
+  "kind": "robe",
+  "desc": "floor-length court robe, purple, crossed collar + sash",
+  "main": "#5a3b8a",
+  "trim": "#2d1d4a",
+  "accent": "#d9a845",
+  "sash": "#d9a845"
+ },
+ {
+  "name": "robe_white",
+  "kind": "robe",
+  "desc": "floor-length court robe, white, crossed collar + sash",
+  "main": "#efe9dc",
+  "trim": "#8a7a5a",
+  "accent": "#d9a845",
+  "sash": "#d9a845"
+ },
+ {
+  "name": "robe_emperor",
+  "kind": "robe",
+  "desc": "black imperial robe with gold chest crest and diamond pattern",
+  "main": "#1f1a2a",
+  "trim": "#7a2230",
+  "accent": "#d9a845",
+  "emblem": "crest",
+  "pattern": "diamond",
+  "collar": "#7a2230"
+ },
+ {
+  "name": "crown_beads",
+  "kind": "crown_beads",
+  "desc": "imperial flat crown with hanging bead strings",
+  "main": "#1f1a2a",
+  "accent": "#d9a845"
+ },
+ {
+  "name": "topknot_pin",
+  "kind": "topknot",
+  "desc": "hair bun with gold pin",
+  "main": "#2b211c",
+  "accent": "#d9a845"
+ },
+ {
+  "name": "official_cap",
+  "kind": "official_cap",
+  "desc": "official topknot with small black cap",
+  "main": "#1f1a2a",
+  "accent": "#d9a845"
+ },
+ {
+  "name": "armor_scale",
+  "kind": "armor",
+  "desc": "scale armour, belt, red pteruges skirt",
+  "main": "#aeb6bf",
+  "skirt": "#a8282e",
+  "belt": "#7a4a2a",
+  "accent": "#d9a845"
+ },
+ {
+  "name": "armor_bronze",
+  "kind": "armor",
+  "desc": "bronze scale armour",
+  "main": "#b98a4a",
+  "skirt": "#6e3330",
+  "belt": "#4a3020",
+  "accent": "#e6c068"
+ },
+ {
+  "name": "helmet_plume_red",
+  "kind": "helmet",
+  "desc": "iron helmet, red plume, cheek guards",
+  "main": "#aeb6bf",
+  "plume": "#d2372f",
+  "accent": "#d9a845"
+ },
+ {
+  "name": "helmet_plume_blue",
+  "kind": "helmet",
+  "desc": "iron helmet, blue plume",
+  "main": "#aeb6bf",
+  "plume": "#3b6fc4",
+  "accent": "#d9a845"
+ },
+ {
+  "name": "glasses_round",
+  "kind": "glasses",
+  "desc": "round glasses",
+  "main": "#241726"
+ },
+ {
+  "name": "headband_gold",
+  "kind": "headband",
+  "desc": "gold headband",
+  "main": "#d9a845"
+ },
+ {
+  "name": "headband_red",
+  "kind": "headband",
+  "desc": "red headband with star",
+  "main": "#c93a38",
+  "emblem": "star",
+  "accent": "#f4f1ea"
+ },
+ {
+  "name": "eyepatch",
+  "kind": "eyepatch",
+  "desc": "eyepatch",
+  "main": "#241726"
+ },
+ {
+  "name": "tunic_blue",
+  "kind": "tunic",
+  "desc": "tunic, blue, hem trim + belt",
+  "main": "#4f7fb8",
+  "trim": "#f4f1ea",
+  "belt": "#7a4a2a",
+  "accent": "#e6c068"
+ },
+ {
+  "name": "tunic_green",
+  "kind": "tunic",
+  "desc": "tunic, green, hem trim + belt",
+  "main": "#5d8a3a",
+  "trim": "#e6c068",
+  "belt": "#7a4a2a",
+  "accent": "#e6c068"
+ },
+ {
+  "name": "tunic_brown",
+  "kind": "tunic",
+  "desc": "tunic, brown, hem trim + belt",
+  "main": "#8a5d3b",
+  "trim": "#d8c9a6",
+  "belt": "#4a3020",
+  "accent": "#e6c068"
+ },
+ {
+  "name": "tunic_plum",
+  "kind": "tunic",
+  "desc": "tunic, plum, hem trim + belt",
+  "main": "#7b2d4e",
+  "trim": "#e6c068",
+  "belt": "#d9a845",
+  "accent": "#e6c068"
+ },
+ {
+  "name": "tunic_grey",
+  "kind": "tunic",
+  "desc": "tunic, grey, hem trim + belt",
+  "main": "#6d7280",
+  "trim": "#c9cfd6",
+  "belt": "#4a3020",
+  "accent": "#e6c068"
+ },
+ {
+  "name": "tunic_cream",
+  "kind": "tunic",
+  "desc": "tunic, cream, hem trim + belt",
+  "main": "#f1ead8",
+  "trim": "#8a5d3b",
+  "belt": "#7a4a2a",
+  "accent": "#e6c068"
+ },
+ {
+  "name": "jacket_orange",
+  "kind": "jacket",
+  "desc": "zip jacket, orange",
+  "main": "#f08a2c",
+  "emblem": "circle",
+  "accent": "#f4f1ea"
+ },
+ {
+  "name": "jacket_green",
+  "kind": "jacket",
+  "desc": "zip jacket, green",
+  "main": "#357650"
+ },
+ {
+  "name": "suit_grey",
+  "kind": "suit",
+  "desc": "grey suit, white shirt, red tie",
+  "main": "#5a6070",
+  "tie": "#c0353a"
+ },
+ {
+  "name": "suit_navy",
+  "kind": "suit",
+  "desc": "navy suit, white shirt, gold tie",
+  "main": "#243258",
+  "tie": "#d9a845"
+ },
+ {
+  "name": "hoodie_grey",
+  "kind": "hoodie",
+  "desc": "grey hoodie, pocket + drawstrings",
+  "main": "#8a8f9c"
+ },
+ {
+  "name": "hoodie_red",
+  "kind": "hoodie",
+  "desc": "red hoodie",
+  "main": "#c93a38"
+ },
+ {
+  "name": "dress_pink",
+  "kind": "dress",
+  "desc": "long dress, pink",
+  "main": "#c25a7a",
+  "trim": "#f4f1ea"
+ },
+ {
+  "name": "dress_blue",
+  "kind": "dress",
+  "desc": "long dress, blue",
+  "main": "#4f7fb8",
+  "trim": "#f4f1ea"
+ },
+ {
+  "name": "apron_cream",
+  "kind": "apron",
+  "desc": "apron with pocket",
+  "main": "#e8dcc0"
+ },
+ {
+  "name": "apron_leather",
+  "kind": "apron",
+  "desc": "blacksmith leather apron",
+  "main": "#7a4a2a"
+ },
+ {
+  "name": "scarf_red",
+  "kind": "scarf",
+  "desc": "scarf, red",
+  "main": "#c93a38",
+  "trim": "#f4f1ea"
+ },
+ {
+  "name": "scarf_green",
+  "kind": "scarf",
+  "desc": "scarf, green",
+  "main": "#3f9a5a",
+  "trim": "#f4f1ea"
+ },
+ {
+  "name": "sash_gold",
+  "kind": "sash",
+  "desc": "gold sash across the chest",
+  "main": "#d9a845"
+ },
+ {
+  "name": "cloak_red",
+  "kind": "cloak",
+  "desc": "long cloak, red",
+  "main": "#a8282e",
+  "trim": "#e6c068"
+ },
+ {
+  "name": "cloak_green",
+  "kind": "cloak",
+  "desc": "long cloak, green",
+  "main": "#3f7a52",
+  "trim": "#d9c27a"
+ },
+ {
+  "name": "cloak_blue",
+  "kind": "cloak",
+  "desc": "long cloak, blue",
+  "main": "#2f4a8a",
+  "trim": "#c9cfd6"
+ },
+ {
+  "name": "hood_brown",
+  "kind": "hood",
+  "desc": "brown hood",
+  "main": "#7a5a3c"
+ },
+ {
+  "name": "hood_grey",
+  "kind": "hood",
+  "desc": "grey hood",
+  "main": "#6d7280"
+ },
+ {
+  "name": "hat_straw",
+  "kind": "straw",
+  "desc": "wide straw hat with red band",
+  "main": "#e2c27a",
+  "trim": "#c0353a"
+ },
+ {
+  "name": "hat_beanie_red",
+  "kind": "beanie",
+  "desc": "red beanie with white pom",
+  "main": "#c93a38",
+  "trim": "#f4f1ea"
+ },
+ {
+  "name": "hat_beanie_blue",
+  "kind": "beanie",
+  "desc": "blue beanie",
+  "main": "#3b6fc4",
+  "trim": "#f4f1ea"
+ },
+ {
+  "name": "hat_top_black",
+  "kind": "tophat",
+  "desc": "black top hat, red band",
+  "main": "#2a2530",
+  "trim": "#c0353a"
+ }
+]
