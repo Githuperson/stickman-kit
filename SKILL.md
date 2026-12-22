@@ -5,7 +5,7 @@ description: Make a vertical animated cartoon short. Offers 10 ideas, writes the
 
 # Cartoon short: idea → script → voiceover → finished MP4
 
-The look: flat 2D bean-head cartoon characters (canvas-drawn "cards" with plum outlines) in a colourful 3D world with black ink outlines, depth-of-field and gliding cameras. **The characters are always 2D cards; the 3D mocap only drives their limbs (Puppet), never a 3D body is rendered.** The world is built from primitives plus CC0 glTF models (toon-shaded and inked). The output is 1080x1920, 30 fps, exactly as long as the voiceover. The voice is unchanged. The music bed and SFX are synthesized and sit at **50 % of the voice level**. Proven on "The Soldier Who Never Left" (19.7 s) and "The Wishing Well" (25.2 s, 11 shots, Puppet + KayKit buildings).
+The look: flat 2D bean-head cartoon characters (canvas-drawn "cards" with plum outlines) in a colourful 3D world with black ink outlines, depth-of-field and gliding cameras. **The characters are always 2D cards; the 3D mocap only drives their limbs (Puppet), never a 3D body is rendered.** The world is built from primitives plus CC0 glTF models (toon-shaded and inked). The output is 1080x1920, 30 fps, exactly as long as the voiceover. The voice is unchanged. The sound effects (no music) come from the CC0 library plus synths and sit at **50 % of the voice level**. Proven on "The Soldier Who Never Left" (19.7 s) and "The Wishing Well" (25.2 s, 11 shots, Puppet + KayKit buildings).
 
 ## Rules
 - Stories, characters and shots are always original. Never recreate another creator's video shot for shot. Offer an original take on the same idea instead.
