@@ -85,6 +85,14 @@ If the TTS returned word timestamps (ElevenLabs does), save them as `words.json`
 - With no ASR and no script, ask for the script. Claude cannot hear audio.
 - Check `work/phrases.json`: pauses should fall at sentence ends. Total frames = round(duration × 30).
 
+### 4.1b Method layer (from WinkLore/ricksclips-style-shorts, MIT): every mistake becomes a check
+- **One sheet per short** (`docs/ONE_SHEET.md` copied into the project): a table of every shot, the one thing to look at, and the WORD each gag lands on. Anchor gags to words (`tools/wordframes.py`), not seconds, so a new voice only changes the word file.
+- **NOTES.md ledger** (`docs/NOTES.md`): number every note the user gives, with their words. Check every look-check sheet against the whole list before showing it. A note that can be measured also becomes a check.
+- **Write a gag's direction before building it** (`docs/DIRECTION.md`): who does what frame by frame, anticipation 4-6 f, action 1-2 f, overshoot, settle 6-10 f, others react 6-9 f later, and why. No reason in the scene = out.
+- **Measured targets** are in `docs/STYLE_NUMBERS.md` (colour, light, framing, acting, camera). Use the numbers, not taste. When something looks flat, do not tweak: ask "what do they do that we do not?" and measure it.
+- **Hook**: frame 0 is already mid-action, readable at phone size, one protagonist doing a physical action in cycles, something new every 1-1.5 s, camera pushes wide to close and reveals on the key noun.
+- **Never satisfy a number with fake motion.** If `still_frame` is low, add acting (a bigger action, earlier reactions), never shakes or sudden zooms: `camcheck` fails those.
+
 ### 4.2 Shot plan (`work/PLAN.md` before code)
 Make one row per shot: frames, words, setting, light, camera move, characters/poses/expressions, effects and SFX cue.
 - Frame 0 is already the hook image.
@@ -138,6 +146,8 @@ The classic route (editing the bridge world in `web/main.js`) still works. Keep 
 - **Lens**: DOF on close-ups and mediums (cInf 8-14 px), focus on the eyes. Wides are sharp. Racks take ~14 f.
 
 ### 4.6 Look check (before the full render)
+Run the automatic checks first, in this order, and fix what they name:
+`node framecheck.mjs` (framing, overlaps), `node camcheck.mjs` (smooth camera on the story's own path: one bell per move, no shakes or sudden zooms, never dead > 13 f), then after a draft hook render `python3 still_frame.py out_or_frames.mp4 0-8` (motion amount per 0.5 s / 1 s against the measured reference; first 3 s must reach the median). Before sending a sheet, fill the relevant rows of `docs/GATE.md` (copy to `work/gate_<shot>.md`); one failed row = not shown. Report honestly where it still loses.
 First run `node framecheck.mjs`: it lists cards/effects that are off-screen, mostly cut off or too close to the lens, and cameras inside a placed model, so fix those before looking at pictures. Then render stills at each shot's middle plus the transitions and key actions in draft resolution: `DRAFT=1 node render.mjs stills/a "5,40,..."` then `python3 sheet.py stills/a stills/sheet_a.jpg`. Look at the sheet and fix these traps:
 - **Narrow vertical frame**: horizontal half-width = d·tan(hfov/2), with hfov = 2·atan(tan(vfov/2)·0.5625). At 4 m and fov 40 that is ±0.8 m, so stage characters in depth.
 - Railings or posts across faces (camera inside the rail or ~2.5 m up). The camera path through houses, roofs or bushes. Foreground props under ~2 m away. The hero hidden behind a pillar.

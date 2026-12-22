@@ -29,6 +29,8 @@ cd ~/shorts/my-short
 python3 words2phrases.py words.json              # or: python3 timing.py voice.mp3 script.txt --out work
 # edit web/story.js (shots, cameras, buildWorld, actors) and audio.py (cue table)
 node framecheck.mjs                              # framing lint (fix everything it names first)
+node camcheck.mjs                                # smooth-camera test on the story's camera path
+python3 still_frame.py out/draft.mp4 0-8         # motion amount vs 29 reference hooks (first 3 s >= median)
 DRAFT=1 node render.mjs stills/a "5,40,90"; python3 sheet.py stills/a stills/sheet_a.jpg     # look check (draft res)
 node render.mjs frames "0-<N-1>"                 # ~1.5 s/frame at 1080x1920 on 1 core
 python3 audio.py && python3 mix.py voice.mp3 music.wav sfx.wav && bash finish.sh "Title"

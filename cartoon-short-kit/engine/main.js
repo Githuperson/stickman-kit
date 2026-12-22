@@ -468,9 +468,30 @@ window.frameReport = (f) => {
     else if (vis < 3 && !(a.order >= 5)) issues.push({ f, shot: S.id, kind: 'mostly-cut', who: label(a), visible: vis + '/5' });
     if (d < 1.6 && !(a.order >= 5)) issues.push({ f, shot: S.id, kind: 'too-close', who: label(a), dist: +d.toFixed(2) });
   });
+  // collisions: two cards standing inside each other (bodies about 0.7 m wide), or (effects are skipped)
+  const cards = list.filter((x) => !(x.order >= 5) && (x.s || 1) > 0.5);
+  for (let i = 0; i < cards.length; i++) for (let j = i + 1; j < cards.length; j++) {
+    const A = cards[i], B = cards[j];
+    if (Math.abs(A.y - B.y) < 1 && Math.hypot(A.x - B.x, A.z - B.z) < 0.42 * ((A.s || 1) + (B.s || 1))) issues.push({ f, shot: S.id, kind: 'cards-overlap', who: label(A) + ' + ' + label(B), dist: +Math.hypot(A.x - B.x, A.z - B.z).toFixed(2) });
+  }
   const p = new THREE.Vector3(...C.pos);
   for (const o of env.placed) { if (!o.visible) continue; const b = new THREE.Box3().setFromObject(o); if (b.containsPoint(p)) issues.push({ f, shot: S.id, kind: 'camera-inside-model', who: o.name || 'placed model', at: b.min.toArray().map((n) => +n.toFixed(1)).join(',') }); }
   return issues;
+};
+/** per-frame camera motion for tools/camcheck.mjs: translation of the image centre + zoom between frame f and f+1 (px at 1080 wide), from the story's own camera. */
+window.camMotion = () => {
+  const mk = (f) => { const C = camAt(f), c = new THREE.PerspectiveCamera(C.fov, 1080 / 1920, 0.1, 2000); c.position.set(...C.pos); c.up.set(0, 1, 0); c.lookAt(...C.look); c.rotateZ(rx(C.roll || 0)); c.updateMatrixWorld(); c.updateProjectionMatrix(); c.userData.d = Math.max(2, new THREE.Vector3(...C.pos).distanceTo(new THREE.Vector3(...C.look))); return c; };
+  const T = [], Z = [], cut = [], v = new THREE.Vector3(); let A = mk(0);
+  for (let f = 0; f < TOTAL - 1; f++) {
+    const B = mk(f + 1), c = shotAt(f).id !== shotAt(f + 1).id; let sx = 0, sy = 0, num = 0, den = 0, k = 0;
+    for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) {
+      const d = A.userData.d, h = d * Math.tan(rx(A.fov) / 2); v.set(i * 0.4 * h * (1080 / 1920), j * 0.4 * h, -d).applyMatrix4(A.matrixWorld);
+      const p0 = v.clone().project(A), p1 = v.clone().project(B), dx = (p1.x - p0.x) * 540, dy = (p1.y - p0.y) * 960;
+      sx += dx; sy += dy; k++; num += dx * p0.x * 540 + dy * p0.y * 960; den += (p0.x * 540) ** 2 + (p0.y * 960) ** 2;
+    }
+    T.push([sx / k, -sy / k]); Z.push(den ? 100 * num / den : 0); cut.push(c); A = B;
+  }
+  return { T, Z, cut, shots: SHOTS.map((s) => [s.id, s.a, s.b]) };
 };
 window.renderFrame = (f) => {
   const S = shotAt(f), L = lightFor(S, f), C = window.CAM_OVERRIDE || camAt(f);

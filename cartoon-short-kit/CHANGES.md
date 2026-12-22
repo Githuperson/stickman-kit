@@ -49,3 +49,12 @@ All models are `.glb` (256px webp textures, quantized; Poly Haven simplified 0.4
 - Stage 2/3 now require curiosity-question titles and a hook of at most 16 words / 4 s with no throat-clearing openers; narrator voice should not be the default documentary voice.
 - `tools/hookcheck.py script.txt "Title" [--phrases work/phrases.json]`: lints the hook and title (length, openers, answer leak, topic-label titles, speech start, hook duration).
 - `setup.sh` writes a `channel.md` template into every new project.
+
+## 22. Method layer ported from WinkLore/ricksclips-style-shorts (MIT)
+Analysed that repo (Remotion + three.js card shorts; 8-step method, 27-row gate, measured style numbers, 3 checks, Blender route) and ported what fits this engine:
+- `tools/still_frame.py` (as shipped, needs only ffmpeg + numpy): motion amount per 0.5 s / 1 s against 29 measured reference hooks.
+- `tools/camcheck.mjs` + `camcheck.py`: their smooth-camera test (one bell per move, no shakes, no sudden zooms, never dead > 13 f) re-done without OpenCV on the story's own camera path (`window.camMotion`), so it runs before any render. First run on advert-wives found real problems: `kicks` at f497/f1300 are a decaying +-700 px shake, f1085/f1285 are exponential zooms, a 26 f dead stretch at f955, one stop-go move at f1052.
+- `framecheck.mjs` gained a `cards-overlap` rule (their collision check, cards standing inside each other).
+- `docs/GATE.md` (20-row gate, tools marked [auto]), `docs/STYLE_NUMBERS.md` (measured colour/light/framing/acting/camera numbers), `templates/` ONE_SHEET, NOTES, DIRECTION; `setup.sh` copies them to `<project>/docs/`.
+- `GRADE=warm bash finish.sh` applies one global grade (contrast up, saturation x1.3, warm, shadows without blue).
+- Not ported: Remotion starter, the Blender/Cycles route, collisions on Quaternius-skinned bodies, always-on captions (this kit keeps captions opt-in).

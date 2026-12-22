@@ -23,3 +23,6 @@ Other CC0 sources worth adding on demand: Poly Haven (models/HDRIs), ambientCG (
 | lib/env/nat/* (63 nature models) | quaternius.com Stylized Nature MegaKit [Standard] | 2026-12 (user-supplied zip) | CC0 | Quaternius | same |
 | lib/env/city/* (54 downtown pieces) | quaternius.com Downtown City MegaKit [Standard] | 2026-12 (user-supplied zip) | CC0 | Quaternius | subset, same |
 | lib/ual2_clips.json (42 more mocap clips) | quaternius.com Universal Animation Library 2 [Standard] | 2026-12 (user-supplied zip) | CC0 (lib/ual2_LICENSE.txt) | Quaternius | finger/root tracks removed |
+
+## Method files from WinkLore/ricksclips-style-shorts (MIT, (c) 2026 WinkLore)
+`tools/still_frame.py`, the smooth-camera logic in `tools/camcheck.py`, `docs/GATE.md` and `docs/STYLE_NUMBERS.md` (adapted), `templates/*.md`. No Ricks Clips frames, characters or audio are included.
