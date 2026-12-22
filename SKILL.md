@@ -1,6 +1,6 @@
 ---
 name: cartoon-audio-short
-description: Make a vertical animated cartoon short. Offers 10 ideas, writes the script, then turns the voiceover (uploaded, or generated with ElevenLabs if connected) into a finished MP4 with music and SFX at half the voice level. 2D cartoon cards animated by 3D mocap inside a 3D world built from CC0 models. Use for any cartoon short or animated story video request.
+description: Make a vertical animated cartoon short. Offers 10 ideas, writes the script, then turns the voiceover (uploaded, or generated with ElevenLabs if connected) into a finished MP4 with sound effects (no music) at half the voice level. 2D cartoon cards animated by 3D mocap inside a 3D world built from CC0 models. Use for any cartoon short or animated story video request.
 ---
 
 # Cartoon short: idea → script → voiceover → finished MP4
@@ -12,7 +12,7 @@ The look: flat 2D bean-head cartoon characters (canvas-drawn "cards" with plum o
 - No real, named living people as characters, and no brand mascots or logos.
 - No captions unless the user asks. Diegetic text (a carved message, a sign) is fine, and it must read correctly (not mirrored).
 - Never edit or re-time the voice. The picture is timed to it, and every visual reaction lands 0-3 frames before its word.
-- **Audio levels:** the music bed sits at 50 % of the voice level (−6 dB, gated RMS). SFX sit at 50 % or slightly less, with peaks capped so no hit pokes out over the narration. Always mix with `mix.py`, never by hand. Use no ducking or compression that would change this ratio; only one linear gain plus a peak limiter goes on the whole mix.
+- **No music.** Do not write, add or offer a music bed; the soundtrack is the voice plus sound effects only. **Audio levels:** SFX sit at 50 % of the voice level (−6 dB, gated RMS) or slightly less, with peaks capped so no hit pokes out over the narration. Always mix with `mix.py`, never by hand. Use no ducking or compression that would change this ratio; only one linear gain plus a peak limiter goes on the whole mix.
 - **Assets must be CC0 / MIT / equivalent (safe for YouTube monetisation).** The kit ships Quaternius + KayKit CC0 assets; `kit/ASSETS_CATALOG.md` lists more (Kenney, Quaternius, KayKit). Verify the licence on the host page before adding anything else, and never use ripped or unlicensed models. Log every asset in `kit/ASSETS_LICENSE_LOG.md` (page, date, licence). Bundle/redistribute only CC0/MIT; non-CC0 marketplace assets (Fab, Poliigon, KitBash3D, Sketchfab CC BY...) may be used in a render only if the licence allows video and credit is given, never put into the kit. Skip Editorial and branded props.
 - Keep the user informed with a task list. Send a stills contact sheet before the long render.
 
@@ -100,7 +100,7 @@ Make one row per shot: frames, words, setting, light, camera move, characters/po
 - Illustrate every sentence literally. Props carry the jokes.
 - Vary shot sizes: hook MCU → wide reveal → two-shot → insert close-up on the key object → reaction close-up → environment move for the payoff.
 - Use light for beats: day for normal, golden for decline or drama, night-blue for explanation. A time jump gets a 6-frame white flash.
-- The twist line gets a sting (music stops, low hit, push-in with roll). The last shot's physical payoff lands on the final word.
+- The twist line gets a sting (everything cuts to silence for a beat, then a low hit, push-in with roll). The last shot's physical payoff lands on the final word.
 
 ### 4.3 World
 **Preferred: build the world inside `story.js`.** Export `buildWorld(E)` (E = `{THREE, scene, env, M, toon, add, tbox, DECK, P, T, grad, sun}`) and `updateWorld(f, state)`; the engine then hides the bridge demo and calls them. Load models with `await env.load(key, './lib/env/kk/house.gltf.glb')` and place with `env.place(key,{x,y,z,ry,s,tint})` (toon material + ink are applied; KayKit scale ~4.6 reads right next to a 2.25 m card). Compose a plaza, a landmark set piece built from primitives (see the well in `example/wishing-well/story.js`), rings of houses, trees/rocks, hills and mountains; drive pop-ins, lowering ropes etc. as pure functions of the frame in `updateWorld`.
@@ -157,11 +157,11 @@ First run `node framecheck.mjs`: it lists cards/effects that are off-screen, mos
 Send the sheet to the user with a one-line shot summary, then start the full render.
 
 ### 4.7 Sound (`audio.py` → stems → `mix.py`)
-Rewrite the cue table for the story; reuse the synths in `example/*/audio.py`. `audio.py` writes only stems (`music.wav`, `sfx.wav`) and does **no ducking and no mixing**.
-- Music: match the story. Wishing Well uses a music-box arpeggio + pad (major by day, minor at night, resolving to major at dawn); the soldier story used a march. Either way it should have a clear mood change at the twist (stop it, or switch key and add a low drone).
-- **Prefer recorded SFX**: `kit/lib/sfx/` holds 232 CC0 Kenney recordings (see `index.json`; footsteps per surface, impactWood/Plank/Metal/Soft/Bell, creak, door, book, cloth, coins, jingles). In `audio.py` use `sample('impactWood_heavy_001.ogg', pitch)` and layer it with a synth for body. Pitch 0.6-0.8 makes a hit heavier. Synths remain for whooshes, pops, sparkles, animal calls and sub-bass. Credit "Sounds by Kenney (kenney.nl)" is optional.
+Rewrite the cue table for the story; reuse the synths in `example/*/audio.py`. `audio.py` writes only the `sfx.wav` stem and does **no ducking and no mixing**. There is no music stem.
+- **No music, so the SFX carry the energy.** Aim for a sound on every visible event (about 3 per second in busy stretches, fewer in calm ones), layer 2-3 sounds per hit (e.g. `thud_big` + `pop_1` + `whoosh_short`), vary repeats (different file, pitch ±10 %), and use a quiet **ambience bed** under each location (`ambience/*.ogg`, about 15 % of the SFX level, crossfade at shot changes). Silence is a tool: drop the ambience for the twist.
+- **Use the library first** (`kit/lib/sfx/`, 580+ CC0 sounds; browse `CATALOG.md`, search with `python3 sfxfind.py <words>` e.g. `bonk`, `wood hit`, `door`, `coins`): Kenney impacts/footsteps/foley (root), `jingles/` stings, `interface/` blips and ticks, `digital/` retro zaps, `scifi/` lasers/engines/explosions, `uiaudio/` clicks, plus our own `cartoon/` set (boing, slide whistle, bonk, splat, squeak, honk, zip, pops, bubbles, ding, tada, sad trombone, record scratch, rimshot, drum roll, whooshes, sparkles, stamp, camera shutter, gong, bells, heartbeat, applause, snore, gulp, gasp, run, tiptoe...) and `ambience/` loop beds (wind, rain, river, ocean, crowd, town, night, crickets, fire, birds, thunder, machine hum). In `audio.py`: `sample('cartoon/bonk.ogg', pitch)`. Pitch 0.6-0.8 makes a hit heavier, 1.2-1.5 smaller/funnier. Synths remain for anything the library lacks. Credit "Sounds by Kenney (kenney.nl)" is optional.
 - SFX on events (in frames/30): whooshes on big moves, thunk on stamps, rumble+crash on collapses, scrape on metal, ting on reveals, sting on the twist, creaks, snap, splash, snore, leaves, water ambience.
-- Mix with `python3 mix.py voice.mp3 music.wav sfx.wav`. It sets music to exactly 50 % of the voice's gated RMS (−6 dB) and SFX to 50 % with peaks capped at 0.7× the voice peak. It prints the measured levels: confirm music shows −6.0 dB vs voice and SFX is at or below that.
+- Mix with `python3 mix.py voice.mp3 sfx.wav`. It sets the SFX to 50 % of the voice's gated RMS (−6 dB) with peaks capped at 0.7× the voice peak. It prints the measured levels: confirm SFX shows −6.0 dB vs voice or lower and the peak is under the voice peak.
 - Lock picture timing before making sound. Any timing change means re-running audio.py and mix.py.
 
 ### 4.8 Render + finish
@@ -196,7 +196,7 @@ Rewrite the cue table for the story; reuse the synths in `example/*/audio.py`. `
 - `main.js`: renderer, toon materials, world, cards (1200x2000 CanvasTexture planes, origin at soles), passes colour (RT samples 4) → normal/depth → ink+grade (saturation, gain/lift, vignette, flash) → DOF to screen. It exposes `window.renderFrame(f)` and `window.ready`.
 - `story.js` exports (optional `buildWorld`, `updateWorld`) SHOTS, `shotAt`, `camAt`, `dofAt`, LIGHTS/`lightFor`, `worldAt`, `actorsAt(f, T)`, `fxAt(f, T)`. All are pure functions of the frame.
 - `render.mjs`: Playwright → `renderFrame(f)` → `toDataURL('image/jpeg', .95)` → `frames/f0000.jpg`.
-- `mix.py`: gated-RMS level lock (music and SFX at 50 % of the voice). `finish.sh`: linear loudness gain, limiter, encode, QA.
+- `mix.py`: gated-RMS level lock (SFX at 50 % of the voice, no music). `finish.sh`: linear loudness gain, limiter, encode, QA.
 - Characters: the Pen API from mromidev/claude-animated-shorts `templates/bridge/toon.ts`, extended in the same module scope by the cast file.
 
 ## Wardrobe (clothes as images)

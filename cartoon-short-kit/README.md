@@ -1,6 +1,6 @@
 # cartoon-short-kit v3
 Audio in, finished vertical cartoon short out. **2D bean-head cards in an inked, painted 3D world** (three.js r160 in headless
-Chromium, CPU WebGL, no GPU), with a synthesized music bed and SFX at half the voice level. 1080x1920, 30 fps.
+Chromium, CPU WebGL, no GPU), with sound effects (no music) at half the voice level. 1080x1920, 30 fps.
 
 ## What is new in v3
 - **2D puppet driven by 3D mocap** (`engine/puppet.js`): a hidden Quaternius skeleton plays 46 CC0 clips (walk, dance, interact, idle-talking,
@@ -11,8 +11,8 @@ Chromium, CPU WebGL, no GPU), with a synthesized music bed and SFX at half the v
   `ASSETS_CATALOG.md` lists ~1,400 more CC0 models (Kenney, Quaternius, KayKit).
 - **Asset library** (all CC0, ~500 models + 12 animated animals + 87 mocap clips; see `lib/env/INDEX.md` for names and scales): house interiors (`hi`, `ph`), tavern/market props (`props`), modular village (`mv`), stylized nature (`nat`), downtown city (`city`), KayKit buildings (`kk`), animals (`lib/animals`, 3D rigs for the world: cows, horses, dogs, deer...). `tools/obj2glb` converts OBJ-only packs.
 - **Interiors and props** (`lib/env/ph/`, 37 Poly Haven CC0 models: dining table/chairs, beds, shelves, clocks, chandelier, lantern, stove, fire pit, doors, gates, rocks, a rat). They are photo-scanned, but the toon + ink passes make them match the cartoon look. `example/interior/room.js` builds a furnished room (scale props x1.3 so they fit a 2.25 m card). Poly Haven also has HDRIs/textures and ambientCG has surfaces (both CC0) for future additions.
-- **Real SFX library** (`lib/sfx/`, 232 Kenney CC0 recordings: 130 impacts/footsteps on 5 surfaces, 52 RPG foley - doors, creaks, books, cloth, coins, metal, knives - and 50 short jingles). `audio.py` has a `sample(name, pitch)` helper that decodes, peak-normalises and re-pitches them; layer them under/over the synths. Index with durations: `lib/sfx/index.json`.
-- **mix.py**: the audio rule as code. Music = 50 % of voice (gated RMS, -6.0 dB), SFX = 50 % with peaks <= 0.7x voice peak, one linear gain + peak limiter, no ducking.
+- **Big SFX library** (`lib/sfx/`, 580+ CC0 files, ~7 MB): Kenney impacts/footsteps/foley/jingles, interface blips, digital zaps, sci-fi, UI clicks, plus 77 original cartoon sounds (boing, bonk, splat, slide whistle, honk, rimshot...) and 13 ambience beds. Browse `lib/sfx/CATALOG.md`, search with `python3 tools/sfxfind.py <words>`, regenerate our own set with `tools/make_cartoon_sfx.py`. `audio.py` has a `sample('cartoon/bonk.ogg', pitch)` helper; layer 2-3 sounds per hit.
+- **mix.py**: the audio rule as code. SFX = 50 % of voice (gated RMS, -6 dB) with peaks <= 0.7x voice peak, no music, one linear gain + peak limiter, no ducking.
 - **words2phrases.py**: use TTS word timestamps (ElevenLabs returns them) instead of timing.py / whisper.
 - **Parallel render is the default** (min(cpus,3) workers; `WORKERS=1` for serial). `DRAFT=1` renders 540x960 look-dev frames. `node framecheck.mjs` lints framing (off-screen / cut-off / too-close cards, camera inside a model) before you spend a stills sheet. `python3 wordframes.py words.json "word"` gives the frame a word is spoken on.
 - New cast bits: `hold` props (lantern, notebook), outfits `mayor`, `keeper`, face `tired`.
@@ -33,7 +33,7 @@ node camcheck.mjs                                # smooth-camera test on the sto
 python3 still_frame.py out/draft.mp4 0-8         # motion amount vs 29 reference hooks (first 3 s >= median)
 DRAFT=1 node render.mjs stills/a "5,40,90"; python3 sheet.py stills/a stills/sheet_a.jpg     # look check (draft res)
 node render.mjs frames "0-<N-1>"                 # ~1.5 s/frame at 1080x1920 on 1 core
-python3 audio.py && python3 mix.py voice.mp3 music.wav sfx.wav && bash finish.sh "Title"
+python3 audio.py && python3 mix.py voice.mp3 sfx.wav && bash finish.sh "Title"
 ```
 Credits: three.js (MIT); Quaternius Universal Base Characters + Universal Animation Library (CC0); KayKit Medieval Builder (CC0);
 toon.ts from mromidev/claude-animated-shorts (MIT). See CHANGES.md for the engineering log.

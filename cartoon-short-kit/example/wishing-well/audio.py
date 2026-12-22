@@ -1,4 +1,4 @@
-"""Music bed + SFX for The Wishing Well. Writes music.wav and sfx.wav ONLY; levels/mix are done by mix.py."""
+"""SFX (no music) for The Wishing Well. Writes sfx.wav ONLY; levels/mix are done by mix.py."""
 import numpy as np, wave
 SR = 48000
 DUR = 757 / 30
@@ -22,7 +22,6 @@ F = lambda f: f / 30
 def noise(d): return rng.standard_normal(int(d * SR)).astype(np.float32)
 
 # ---------- music: gentle music-box / pad, major in the day, minor in the night ----------
-music = np.zeros(N, np.float32)
 def bell(f, dur=0.9, br=0.45):
     n = int(dur * SR); t = np.arange(n) / SR
     s = sum((br ** k) * np.sin(2 * np.pi * f * (k + 1) * t * (1 + 0.0007 * k)) for k in range(5))
@@ -32,9 +31,6 @@ def pad(fs, dur):
     for f in fs: s += np.sin(2 * np.pi * f * t) + 0.3 * np.sin(2 * np.pi * 2 * f * t + 1)
     a = np.minimum(1, t / 0.6) * np.minimum(1, (dur - t) / 0.8).clip(0)
     return lp_fast((s * a / len(fs)).astype(np.float32), 900)
-BPM = 84; beat = 60 / BPM
-day = [(60, [60, 64, 67]), (57, [57, 60, 64]), (53, [53, 57, 60]), (55, [55, 59, 62])]   # C Am F G
-night = [(57, [57, 60, 64]), (53, [53, 57, 60]), (52, [52, 55, 59]), (57, [57, 60, 64])]  # Am F Em Am
 def section(t0, t1, prog, gain, arp=True):
     tt = t0; bar = 0
     while tt < t1 - 0.2:
@@ -47,14 +43,6 @@ def section(t0, t1, prog, gain, arp=True):
                 if tb >= t1: break
                 place(music, bell(midi(ch[[0, 1, 2, 1, 2, 1, 0, 1][b]] + 12), 0.7), tb, 0.22 * gain)
         bar += 1; tt += beat * 4
-section(0.0, F(434), day, 1.0)                 # dusk + morning, village
-section(F(434), F(519), night, 0.8, arp=False) # night walk: just pads and a low bell
-section(F(519), F(701), night, 1.0)            # the reveal
-section(F(701), DUR, day, 1.0)                 # dawn resolves to major
-drone = lp_fast(np.sin(2 * np.pi * 55 * np.arange(int((F(700) - F(434)) * SR)) / SR).astype(np.float32), 300)
-place(music, drone * np.minimum(1, np.arange(len(drone)) / SR / 1.0), F(434), 0.12)
-fi = int(0.6 * SR); music[:fi] *= np.linspace(0, 1, fi)
-fo = int(1.2 * SR); music[-fo:] *= np.linspace(1, 0, fo)
 
 # ---------- sfx ----------
 sfx = np.zeros(N, np.float32)
@@ -151,7 +139,7 @@ place(sfx, sting(), F(632), 0.55); place(sfx, sample("jingles/jingles_HIT15.ogg"
 place(sfx, sample("impactBell_heavy_001.ogg", 0.6), F(722), 0.9); place(sfx, thunk(60, 0.5), F(722), 0.6)   # "thirty"
 place(sfx, sample("impactBell_heavy_000.ogg", 1.2), F(701), 0.5); place(sfx, chime(), F(701), 0.45)         # dawn
 
-for name, a in (("music", music), ("sfx", sfx)):
+for name, a in (("sfx", sfx),):
     pcm = (np.clip(a, -1, 1) * 32767).astype(np.int16)
     with wave.open(f"{name}.wav", "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())

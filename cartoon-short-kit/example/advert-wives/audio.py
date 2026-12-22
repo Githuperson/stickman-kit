@@ -1,4 +1,4 @@
-"""Music bed + SFX for The Men Who Advertised for Wives. Writes music.wav and sfx.wav ONLY; levels/mix are done by mix.py."""
+"""SFX (no music) for The Men Who Advertised for Wives. Writes sfx.wav ONLY; levels/mix are done by mix.py."""
 import numpy as np, wave
 SR = 48000
 DUR = 1304 / 30
@@ -22,7 +22,6 @@ F = lambda f: f / 30
 def noise(d): return rng.standard_normal(int(d * SR)).astype(np.float32)
 
 # ---------- music: lonely music-box opening, then a jaunty plucked western groove ----------
-music = np.zeros(N, np.float32)
 def bell(f, dur=0.9, br=0.45):
     n = int(dur * SR); t = np.arange(n) / SR
     s = sum((br ** k) * np.sin(2 * np.pi * f * (k + 1) * t * (1 + 0.0007 * k)) for k in range(5))
@@ -39,34 +38,8 @@ def pluck(f, dur=0.5):
 def shaker(d=0.07):
     n = int(d * SR); t = np.arange(n) / SR
     return (hp_fast(noise(d), 5000) * np.exp(-t * 55) * 0.5).astype(np.float32)
-midi = lambda m: 440 * 2 ** ((m - 69) / 12)
 # 0 - 7.1 s: sparse music box in E minor, the lonely man
-BPMl = 66; bl = 60 / BPMl; tt = 0.0; prog = [(52, [52, 55, 59]), (48, [48, 52, 55]), (45, [45, 48, 52]), (47, [47, 51, 54])]
-bar = 0
-while tt < F(206):
-    root, ch = prog[bar % 4]
-    place(music, pad([midi(m) for m in ch], min(bl * 4, F(206) - tt)), tt, 0.35)
-    place(music, bell(midi(root - 12), 1.4, 0.3), tt, 0.5)
-    for b in range(4):
-        tb = tt + b * bl
-        if tb < F(206): place(music, bell(midi(ch[[0, 2, 1, 2][b]] + 12), 0.9), tb, 0.30)
-    bar += 1; tt += bl * 4
 # 7.1 s - end: G major hoedown pluck: G C D G, walking bass, off-beat chops, shaker
-BPM = 112; beat = 60 / BPM; t0 = F(206)
-chords = [(43, [55, 59, 62]), (48, [48, 52, 55]), (50, [50, 54, 57]), (43, [55, 59, 62])]
-tb = t0; k = 0
-while tb < DUR - 0.05:
-    root, ch = chords[(k // 2) % 4] if False else chords[(k // 4) % 4]
-    j = k % 4
-    place(music, pluck(midi(root if j % 2 == 0 else root + 7), 0.45), tb, 0.55)                       # bass on 1 and 3 (root), 2 and 4 (fifth)
-    for sub in (0.5, ):                                                                         # off-beat chop
-        for m in ch: place(music, pluck(midi(m + 12), 0.28), tb + beat * sub, 0.17)
-    place(music, shaker(), tb, 0.5); place(music, shaker(0.05), tb + beat * 0.5, 0.3)
-    mel = [ch[0] + 12, ch[1] + 12, ch[2] + 12, ch[1] + 12][j]
-    place(music, pluck(midi(mel + 12), 0.4), tb, 0.22)
-    tb += beat; k += 1
-fi = int(0.5 * SR); music[:fi] *= np.linspace(0, 1, fi)
-fo = int(0.9 * SR); music[-fo:] *= np.linspace(1, 0, fo)
 
 # ---------- sfx ----------
 sfx = np.zeros(N, np.float32)
@@ -205,7 +178,7 @@ for k in range(5):
 place(sfx, whoosh(0.7), F(1286), 0.5)
 place(sfx, sample("impactBell_heavy_001.ogg", 1.0), F(1294), 0.9); place(sfx, thunk(70, 0.4), F(1294), 0.5); place(sfx, chime(), F(1294), 0.7); place(sfx, sparkle(1.2), F(1296), 0.6)
 
-for name, a in (("music", music), ("sfx", sfx)):
+for name, a in (("sfx", sfx),):
     pcm = (np.clip(a, -1, 1) * 32767).astype(np.int16)
     with wave.open(f"{name}.wav", "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
