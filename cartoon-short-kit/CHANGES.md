@@ -32,3 +32,14 @@ All models are `.glb` (256px webp textures, quantized; Poly Haven simplified 0.4
 
 ## 19. Clothes for any video: `tools/wardrobe/outfit.mjs`
 `node tools/wardrobe/outfit.mjs <name> "<plain-text outfit>" [--ref frame.jpg|video.mp4] [--out lib/wear]` turns a description into garments: it picks the garment kind from words (uniform, lab coat, robe, armour, cap, helmet, crown, glasses, headset, scarf, cloak, ...), colours from colour words (with dark/light), emblems from star / cross / chevron / crest / patch, then paints the PNGs and prints the `wear:` line for the outfit. `--ref` samples dominant colours from a reference frame for any garment whose colour is not named. Workflow for any video: grab frames of the reference (`ffmpeg -i ref.mp4 -vf fps=1/5 f%02d.jpg`), look at who wears what, write one line per character, run outfit.mjs, paste the output into `story.js`.
+
+## 20. Look-dev tooling (from building `example/advert-wives`)
+- `tools/framecheck.mjs [step]`: framing linter. Samples every shot (first/mid/last + every `step` frames) and reports cards or effects that are off-screen, mostly cut off (<3 of 5 body points), closer than 1.6 m to the lens, and cameras inside a placed model's box (named by kit key). Exit code 1 on problems. Needs `window.frameReport`/`window.SHOTS` (engine/main.js).
+- FX / card `anchor`: `{ anchor: 'center' | 'burst' | 'top', y: <world height of the artwork centre> }` places a card by its artwork, not its soles (`center` = art centred at design y500: paper, heart, photo, envelope; `burst` = fxBurst; `top` = fxStars/fxZ above a head). Replaces hand-written offset helpers.
+- Draft mode: `DRAFT=1 node render.mjs ...` renders 540x960 look-dev frames (~2x faster per frame, ink/DOF widths scaled). Never use for the final.
+- `render.mjs` now defaults to `min(cpus, 3)` workers (WORKERS=1 = serial). A 4-worker vs serial comparison on 8 frames matched byte for byte on 7 and differed by a 16x16 px patch on one, and a serial re-render of that frame differs by the same patch, so the old glitch warning is retired.
+- `rigs.pose` skips a clip the rig does not have (console warning once) instead of throwing; animal clip lists per rig are in `lib/env/INDEX.md`.
+- `tools/wordframes.py words.json "newspaper" "get married"`: frame numbers of spoken words, so cues land on the word.
+- `finish.sh`: QA sheet now samples 40 tiles across the whole video (was the first ~20 s).
+- `engine/roman.js`: 13 frontier outfits (`lonely`, `lonelyIn`, `miner1-3`, `cowhand`, `editor`, `newsboy`, `lady`, `lady2`, `bride`, `groom`, `pastor`) built from the wardrobe garments.
+- `example/advert-wives`: second modern example (3 interiors, 12 animals, press/newspaper effect cards).

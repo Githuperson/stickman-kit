@@ -11,7 +11,9 @@
 | env/city | Quaternius Downtown City MegaKit (buildings, streets, sidewalks, props) | s ~1.3 |
 | animals | Quaternius Ultimate Animated Animals (12 skinned rigs: Cow Bull Horse Horse_White Donkey ShibaInu Husky Fox Wolf Deer Stag Alpaca) via window.rigs.load/make/pose | cow 0.46, dog 0.27, horse 0.54, donkey 0.48 (authored ~4 units tall) |
 
-Animal clips: Idle, Idle_2, Idle_Headlow, Eating, Walk, Gallop, Gallop_Jump, Jump_toIdle, Attack_*, Idle_HitReact1/2, Death (check inst.clips).
+Animal clips actually present (the shipped rigs are pruned; `rigs.pose` now skips a missing clip with a console warning instead of crashing):
+Cow, Horse, Horse_White, Donkey, Deer, Alpaca, Bull, Stag: Death, Eating, Gallop, Idle, Idle_2, Idle_Headlow, Walk.
+ShibaInu, Husky, Fox, Wolf: Death, Eating, Gallop, Idle, Idle_2, Walk (no Idle_Headlow).
 
 ## kk (30)
 archeryrange, barracks, bridge, bridge_roofed, castle, detail_forestA, detail_forestB, detail_hill, detail_rocks, detail_rocks_small, detail_treeA, detail_treeB, detail_treeC, farm_plot, forest, house, lumbermill, market, mill, mine, mountain, wall_corner, wall_gate, wall_gate_closed, wall_hexCornerA, wall_hexCornerB, wall_straight, watchtower, watermill, well
@@ -33,3 +35,10 @@ Bush_Common, Bush_Common_Flowers, Clover_1, Clover_2, CommonTree_1, CommonTree_2
 
 ## city (54)
 Brick_Plain_1, Brick_Plain_3, Brick_Plain_3_noWear, Brick_Plain_4, Building_Large_2, Building_Medium_2_001, Building_Small_1, Decal_Crosswalk, Decal_Crosswalk_Wide, Door_1, Door_2, Door_3, Entrance_Concrete_2x1, Entrance_Concrete_2x2, Floor_2x2, Floor_4x4, Floor_Inset, Metal_Plain_1, Metal_Plain_3, Prop_ACUnit, Prop_Bollard, Prop_Drain, Prop_ManholeCover, Prop_Planter_Single, Roof_Slate_Center, Roof_Slate_Corner, Roof_Slate_InnerCorner, Roof_Slate_Window_1, Sidewalk_Corner_Flat_3m, Sidewalk_Corner_Flat_3m_Stripe, Sidewalk_Corner_Round_3m, Sidewalk_Corner_Round_3m_Stripe, Sidewalk_NoCurb_3m, Sidewalk_Planter, Sidewalk_Straight_3m, Sidewalk_Straight_3m_Stripe, Stairs_Entrance_Concrete, Stairs_Rails_Metal, Stairs_Rails_Metal_Straight_1, Stairs_Rails_Metal_Straight_2, Street_2Lane, Street_2Lane_noSidewalk, Street_4Lane, Street_4Lane_noSidewalk, Street_4WayIntersection, Street_Asphalt_6x6, Street_Asphalt_9x9, Street_Asphalt_Curve_2Lane, Street_Asphalt_Curve_4Lane_Short, Street_Curve_2Lane, Street_Curve_2Lane_Curb, Street_Curve_4LaneShort, Street_Curve_4Lane_Short_Curb, Street_TIntersection
+
+## Look-dev notes (found building `example/advert-wives`)
+- `nat` trees (CommonTree_*, Pine_*, DeadTree_*, TwistedTree_*) render huge and dark red under the toon pass: use `kk` detail_treeA/B/C (s 5.5-8) for trees; `nat` is fine for bushes, flowers, ferns, rocks and mushrooms (s 1-2).
+- `nat` Grass_Common_Tall and Flower_4_Group are 3-4 m tall at s 1.4-1.8: they block cameras. Use s <= 0.7 for flowers, or skip tall grass near cameras.
+- `kk` buildings face +z at ry 0; rotate by PI for the opposite street row, and keep cameras between the rows, not behind one.
+- Props: `props` scale 1.3, `ph` 1.3-1.4, `hi` 0.6-0.7 (they are authored 2x), `mv` Prop_Wagon 1.3-1.5. Table-top items: place at y 1.45 above the table base.
+- Run `node framecheck.mjs` after editing cameras or placement; it names the model a lens is inside.

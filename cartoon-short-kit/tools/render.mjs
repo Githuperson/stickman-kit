@@ -1,6 +1,6 @@
 // usage: node render.mjs <outdir> <frames: "a-b" or "1,2,3"> [step] [quality]
-// env: WORKERS=N (default 1 = safe; opt-in) renders N interleaved shards in parallel processes (~3.4x on 4 cores, byte-identical output)
-//      RESUME=1 skips existing frames   WEB=dir   HASH=#nd|#e debug views
+// env: WORKERS=N (default min(cpus,3); WORKERS=1 = serial) renders N interleaved shards in parallel processes (~2-3x faster; output matches serial except sub-pixel noise that a serial re-render has too)
+//      RESUME=1 skips existing frames   DRAFT=1 renders 540x960 look-dev frames (never use for the final)   WEB=dir   HASH=#nd|#e debug views
 import { chromium } from 'playwright'; import http from 'http'; import fs from 'fs'; import path from 'path'; import os from 'os'; import { spawn } from 'child_process';
 const [,, outdir, spec, step = '1', qual = '0.96'] = process.argv;
 fs.mkdirSync(outdir, { recursive: true });
@@ -9,7 +9,7 @@ for (const part of spec.split(',')) { if (part.includes('-')) { const [a, b] = p
 const fname = (f) => path.join(outdir, `f${String(f).padStart(4, '0')}.jpg`);
 if (process.env.RESUME) frames = frames.filter((f) => !fs.existsSync(fname(f)));
 const SHARD = process.env.SHARD; // "i/n" => child
-const N = SHARD ? 1 : Math.max(1, Math.min(+process.env.WORKERS || 1, 6, frames.length));
+const N = SHARD ? 1 : Math.max(1, Math.min(+process.env.WORKERS || Math.min(os.cpus().length, 3), 6, frames.length));
 
 if (N > 1) { // ---- parent: interleaved shards so every worker sees the same mix of heavy/light shots
   const t0 = Date.now(); let fails = 0;
@@ -26,9 +26,10 @@ const root = process.env.WEB || path.resolve('web');
 const srv = http.createServer((q, s) => { const p = path.join(root, decodeURIComponent(q.url.split('?')[0])); if (!fs.existsSync(p)) { s.writeHead(404); return s.end(); } s.writeHead(200, { 'Content-Type': p.endsWith('.js') ? 'text/javascript' : 'text/html' }); fs.createReadStream(p).pipe(s); }).listen(0);
 await new Promise(r => srv.on('listening', r));
 const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-const pg = await b.newPage({ viewport: { width: 1080, height: 1920 } });
+const DRAFT = !!process.env.DRAFT; // DRAFT=1 -> 540x960 look-dev frames, about 3-4x faster
+const pg = await b.newPage({ viewport: DRAFT ? { width: 540, height: 960 } : { width: 1080, height: 1920 } });
 pg.on('console', m => { const t = m.text(); if (!/GPU stall|GL Driver/.test(t)) console.log('PAGE', t); }); pg.on('pageerror', e => console.log('ERR', e.message));
-await pg.goto(`http://localhost:${srv.address().port}/index.html${process.env.HASH||""}`);
+await pg.goto(`http://localhost:${srv.address().port}/index.html${DRAFT ? '?draft=1' : ''}${process.env.HASH||""}`);
 await pg.waitForFunction(() => window.ready || window.err, null, { timeout: 180000 });
 if (await pg.evaluate(() => window.err)) { console.log('page error'); process.exit(1); }
 const t0 = Date.now(); let n = 0;

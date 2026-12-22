@@ -63,7 +63,7 @@ Do everything from here without stopping. Ask only if the timing cannot be resol
 ### 4.0 Get the kit
 The code kit ships **inside this skill folder** at `kit/` (engine, tools, worked example, plus vendored three.js r160 and the `toon.ts` Pen library from github.com/mromidev/claude-animated-shorts, both MIT). Locate the folder with `find / -name SKILL.md -path "*cartoon-audio-short*" 2>/dev/null` and treat its `kit/` as read-only.
 
-Then run `bash <skill>/kit/tools/setup.sh ~/shorts/<slug>`. It copies the engine, tools and the example story (`wishing-well` by default, or pass `soldier`) into the project, along with `lib/` (three.js r160, loaders, the puppet skeleton + 46 mocap clips, 25 CC0 KayKit buildings), builds `toon.js` from the vendored `toon.ts` with Node 22 `module.stripTypeScriptTypes`, and links Playwright. No network is needed.
+Then run `bash <skill>/kit/tools/setup.sh ~/shorts/<slug> [wishing-well|soldier|advert-wives]` (it prints the absolute project path: use that, `~` may not be your home). It copies the engine, tools and the example story (`wishing-well` by default, or pass `soldier`) into the project, along with `lib/` (three.js r160, loaders, the puppet skeleton + 46 mocap clips, 25 CC0 KayKit buildings), builds `toon.js` from the vendored `toon.ts` with Node 22 `module.stripTypeScriptTypes`, and links Playwright. No network is needed.
 - Requirements: Node 22.6+, Python 3 with numpy + Pillow, ffmpeg, and Playwright with Chromium (`npm i -g playwright && npx playwright install chromium` if missing).
 - If package registries are blocked, git over GitHub usually works. Never disable TLS or route around the proxy.
 - Chromium: use the pre-installed Playwright browser with `--use-angle=swiftshader --enable-unsafe-swiftshader --ignore-gpu-blocklist`. That gives CPU WebGL at about 3-10 s per frame.
@@ -128,7 +128,7 @@ The classic route (editing the bridge world in `web/main.js`) still works. Keep 
 - **Lens**: DOF on close-ups and mediums (cInf 8-14 px), focus on the eyes. Wides are sharp. Racks take ~14 f.
 
 ### 4.6 Look check (before the full render)
-Render stills at each shot's middle plus the transitions and key actions: `node render.mjs stills/a "5,40,..."` then `python3 sheet.py stills/a stills/sheet_a.jpg`. Look at the sheet and fix these traps:
+First run `node framecheck.mjs`: it lists cards/effects that are off-screen, mostly cut off or too close to the lens, and cameras inside a placed model, so fix those before looking at pictures. Then render stills at each shot's middle plus the transitions and key actions in draft resolution: `DRAFT=1 node render.mjs stills/a "5,40,..."` then `python3 sheet.py stills/a stills/sheet_a.jpg`. Look at the sheet and fix these traps:
 - **Narrow vertical frame**: horizontal half-width = d·tan(hfov/2), with hfov = 2·atan(tan(vfov/2)·0.5625). At 4 m and fov 40 that is ±0.8 m, so stage characters in depth.
 - Railings or posts across faces (camera inside the rail or ~2.5 m up). The camera path through houses, roofs or bushes. Foreground props under ~2 m away. The hero hidden behind a pillar.
 - Mirrored text. A detached-part card offset the wrong way.
@@ -145,9 +145,18 @@ Rewrite the cue table for the story; reuse the synths in `example/*/audio.py`. `
 - Lock picture timing before making sound. Any timing change means re-running audio.py and mix.py.
 
 ### 4.8 Render + finish
-- Run `node render.mjs frames "0-<N-1>"` (single worker by default, ~1.5 s/frame; `WORKERS=4` is opt-in and was reported to glitch on one setup, so offer it only if the user wants speed) with Bash `run_in_background`, watched by a Monitor loop that reports progress and catches errors or process exit. `RESUME=1` continues after an interruption. Don't run heavy Python at the same time on small machines.
+- Run `node render.mjs frames "0-<N-1>"` (about 2 s/frame per worker; it uses min(cpus,3) workers by default, `WORKERS=1` forces serial) with Bash `run_in_background`, watched by a Monitor loop that reports progress and catches errors or process exit. `RESUME=1` continues after an interruption. Don't run heavy Python at the same time on small machines.
 - Run `bash finish.sh "Title"`. It applies one linear gain to about −14 LUFS plus a −1 dBFS peak limiter, encodes H.264 CRF 17 + AAC, runs freeze/black and loudness QA, and writes `out/qa_sheet.jpg`. Look at the sheet. Frozen spans ≥0.4 s or black frames need a fix.
 - Deliver the MP4 with SendUserFile and a few lines on what each shot shows. Offer captions, tweaks, or the next idea from the list.
+
+## Placement lessons (cost the most iterations on advert-wives)
+- Effect cards are anchored at their soles. Give an FX `anchor: 'center'` (paper/heart/photo/envelope), `'burst'` (fxBurst) or `'top'` (stars above a head) and set `y` to the height you want the artwork to appear at.
+- Visible half-width at distance d with vertical fov v: `d*tan(v/2)*0.5625`. At 5.4 m and fov 30 only about +-0.8 m is in frame: put the hero and the prop within that, do not rely on a wider story space.
+- Streets: kk buildings face +z at ry 0 (rotate PI for the opposite row). Keep cameras between the rows. Keep trail/background action at least 12 m beyond the nearest building row.
+- `nat` trees go huge and red under toon; use kk trees. Tall grass and big flower groups block cameras: only near arches/edges, small.
+- Animals: not every rig has every clip (see `lib/env/INDEX.md`); missing clips are skipped with a warning.
+- Get cue frames from `tools/wordframes.py` (word timestamps) instead of guessing.
+- Run `node framecheck.mjs` after every camera or placement change.
 
 ## Engine gotchas (kept in the kit; keep them if rebuilding)
 - `#include <fog_vertex>` / `<fog_fragment>` go on their own lines.

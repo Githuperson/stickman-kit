@@ -17,6 +17,21 @@ export const OUTFITS = {
   keeper: { tunic: "#6d7280", skin: "#f3d6bb", cap: "#3d3a55", beard: "#e8e4da", brows: "#e8e4da" },
   workB: { tunic: "#3f6a6f", skin: "#ecd0b6", cap: "#5b4a8a", moustache: "#4a3020" },
 };
+Object.assign(OUTFITS, {
+  lonely: { tunic: "#6f7d52", skin: "#f5c9a0", hair: "#5a3b2a", moustache: "#5a3b2a", wear: { torso: "jacket_green", hat: "hat_straw" } },
+  lonelyIn: { tunic: "#6f7d52", skin: "#f5c9a0", hair: "#5a3b2a", moustache: "#5a3b2a", wear: { torso: "jacket_green" } },
+  miner1: { tunic: "#8a5d3b", skin: "#e8b88f", hair: "#2b211c", beard: "#3a2a1c", wear: { torso: "tunic_brown", hat: "cap_brown_gold" } },
+  miner2: { tunic: "#4f6f8f", skin: "#c99067", hair: "#1e1714", moustache: "#1e1714", stout: true, wear: { torso: "tunic_blue", hat: "hat_beanie_red" } },
+  miner3: { tunic: "#a14e3a", skin: "#f3d6bb", hair: "#9a5a2a", beard: "#9a5a2a", wear: { torso: "jacket_orange", hat: "hat_top_black" } },
+  cowhand: { tunic: "#7a4a2a", skin: "#e8b88f", hair: "#3b2a20", moustache: "#3b2a20", wear: { torso: "tunic_grey", hat: "hat_straw", over: "scarf_red" } },
+  editor: { tunic: "#33384a", skin: "#f3d6bb", hair: "#e8e4da", beard: "#e8e4da", brows: "#e8e4da", stout: true, wear: { torso: "suit_navy", hat: "hat_top_black", face: ["glasses_round"] } },
+  newsboy: { tunic: "#b0813a", skin: "#f5c9a0", hair: "#5a3b2a", wear: { torso: "tunic_cream", hat: "cap_kid_red" } },
+  lady: { tunic: "#c25a7a", skin: "#f5c9a0", hair: "#6b3b22", dress: "#c25a7a", wear: { robe: "dress_pink" } },
+  lady2: { tunic: "#4a78b0", skin: "#c99067", hair: "#1e1714", dress: "#4a78b0", wear: { robe: "dress_blue" } },
+  bride: { tunic: "#f4efe6", skin: "#f5c9a0", hair: "#6b3b22", dress: "#f4efe6" },
+  groom: { tunic: "#2f3a5a", skin: "#f5c9a0", hair: "#5a3b2a", moustache: "#5a3b2a", wear: { torso: "suit_navy", hat: "hat_top_black" } },
+  pastor: { tunic: "#2b2b2f", skin: "#f3d6bb", hair: "#d8d4ca", beard: "#d8d4ca", brows: "#d8d4ca", wear: { torso: "suit_grey" } },
+});
 
 /** galea: iron bowl, brass brow band, cheek guards, transverse red crest */
 const galea = (p, H, cx, hc, light, thick, ow, old, u) => {

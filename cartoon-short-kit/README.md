@@ -14,9 +14,9 @@ Chromium, CPU WebGL, no GPU), with a synthesized music bed and SFX at half the v
 - **Real SFX library** (`lib/sfx/`, 232 Kenney CC0 recordings: 130 impacts/footsteps on 5 surfaces, 52 RPG foley - doors, creaks, books, cloth, coins, metal, knives - and 50 short jingles). `audio.py` has a `sample(name, pitch)` helper that decodes, peak-normalises and re-pitches them; layer them under/over the synths. Index with durations: `lib/sfx/index.json`.
 - **mix.py**: the audio rule as code. Music = 50 % of voice (gated RMS, -6.0 dB), SFX = 50 % with peaks <= 0.7x voice peak, one linear gain + peak limiter, no ducking.
 - **words2phrases.py**: use TTS word timestamps (ElevenLabs returns them) instead of timing.py / whisper.
-- **Parallel render is opt-in**: `WORKERS=4 node render.mjs ...` (default 1 - 4 workers were reported to glitch).
+- **Parallel render is the default** (min(cpus,3) workers; `WORKERS=1` for serial). `DRAFT=1` renders 540x960 look-dev frames. `node framecheck.mjs` lints framing (off-screen / cut-off / too-close cards, camera inside a model) before you spend a stills sheet. `python3 wordframes.py words.json "word"` gives the frame a word is spoken on.
 - New cast bits: `hold` props (lantern, notebook), outfits `mayor`, `keeper`, face `tired`.
-- Example `example/wishing-well/` (25 s, 11 shots, original story) alongside the original `example/soldier/`.
+- Examples: `example/wishing-well/` (25 s, 11 shots), `example/advert-wives/` (43 s, 12 shots, interiors + animals + effect cards) and the original `example/soldier/`.
 
 ## Layout
 `engine/` renderer, cards, motion, puppet | `lib/` three.js, loaders, puppet skeleton + clips, KayKit buildings (all licences CC0/MIT) |
@@ -28,7 +28,8 @@ bash tools/setup.sh ~/shorts/my-short            # copies engine + assets, build
 cd ~/shorts/my-short
 python3 words2phrases.py words.json              # or: python3 timing.py voice.mp3 script.txt --out work
 # edit web/story.js (shots, cameras, buildWorld, actors) and audio.py (cue table)
-node render.mjs stills/a "5,40,90"; python3 sheet.py stills/a stills/sheet_a.jpg     # look check
+node framecheck.mjs                              # framing lint (fix everything it names first)
+DRAFT=1 node render.mjs stills/a "5,40,90"; python3 sheet.py stills/a stills/sheet_a.jpg     # look check (draft res)
 node render.mjs frames "0-<N-1>"                 # ~1.5 s/frame at 1080x1920 on 1 core
 python3 audio.py && python3 mix.py voice.mp3 music.wav sfx.wav && bash finish.sh "Title"
 ```

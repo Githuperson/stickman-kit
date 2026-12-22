@@ -7,7 +7,8 @@ import { Puppet } from './puppet.js';
 import * as ST from './story.js';
 import { SHOTS, TOTAL, shotAt, camAt, dofAt, LIGHTS, lightFor, actorsAt, worldAt, fxAt } from './story.js';
 
-const W = 1080, H = 1920;
+const DRAFT = new URLSearchParams(location.search).has('draft');   // ?draft=1 -> 540x960 look-dev render (about 3-4x faster)
+const W = DRAFT ? 540 : 1080, H = DRAFT ? 960 : 1920, RS = W / 1080;
 const canvas = document.getElementById('c');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true });
 renderer.setPixelRatio(1); renderer.setSize(W, H, false);
@@ -270,11 +271,12 @@ rigs.make = (key, { scale = 1, toonify = true, clips = [] } = {}) => {
   const inst = { root, mixer, actions, clips: all.map((c) => c.name) }; rigs.inst.push(inst); return inst;
 };
 /** place + pose a rig: blend = [[clip, timeSec, weight], ...] (weights normalised). expr = {morphName: 0..1} */
+rigs.warned = new Set();
 rigs.pose = (inst, { x, y, z, yaw = 0, s = 1, blend = [], expr = {}, visible = true }) => {
   const r = inst.root; r.visible = visible; if (!visible) return; r.position.set(x, y, z); r.rotation.y = yaw; r.scale.setScalar(s);
   for (const a of Object.values(inst.actions)) { a.enabled = false; a.setEffectiveWeight(0); }
   const tot = blend.reduce((u, b) => u + b[2], 0) || 1;
-  for (const [n, t, w] of blend) { const a = inst.actions[n]; a.enabled = true; a.play(); a.paused = true; a.time = t % a.getClip().duration; a.setEffectiveWeight(w / tot); }
+  for (const [n, t, w] of blend) { const a = inst.actions[n]; if (!a) { if (!rigs.warned.has(n)) { rigs.warned.add(n); console.warn('rigs.pose: clip not on this rig, skipped:', n, '(has:', inst.clips.join(','), ')'); } continue; } a.enabled = true; a.play(); a.paused = true; a.time = t % a.getClip().duration; a.setEffectiveWeight(w / tot); }
   inst.mixer.update(0);
   r.traverse((o) => { if (o.morphTargetDictionary) for (const k in expr) if (k in o.morphTargetDictionary) o.morphTargetInfluences[o.morphTargetDictionary[k]] = expr[k]; });
 };
@@ -288,7 +290,7 @@ env.place = (key, { x = 0, y = 0, z = 0, ry = 0, s = 1, tint = null } = {}) => {
   o.traverse((m) => { if (!m.isMesh) return; m.castShadow = m.receiveShadow = true; const a = m.material;
     if (!a.userData.toon) { const t = new THREE.MeshToonMaterial({ gradientMap: grad, color: a.color, map: a.map, vertexColors: !!m.geometry.attributes.color, alphaTest: a.alphaTest || 0, transparent: a.transparent, opacity: a.opacity, side: a.side, depthWrite: a.depthWrite }); t.userData.toon = true; a.userData.toonV = t; }
     m.material = a.userData.toonV || a; if (a.transparent || a.alphaTest > 0) m.userData.ndSkip = true; /* cut-out foliage / glass / decals: no ink (their quads would be outlined) */ if (tint) m.material = m.material.clone(), m.material.color.multiply(new THREE.Color(tint)); });
-  o.position.set(x, y, z); o.rotation.y = ry; o.scale.setScalar(s); scene.add(o); env.placed.push(o); return o;
+  o.name = key; o.position.set(x, y, z); o.rotation.y = ry; o.scale.setScalar(s); scene.add(o); env.placed.push(o); return o;
 };
 env.clear = () => { for (const o of env.placed) scene.remove(o); env.placed.length = 0; };
 window.env = env; window.THREE = THREE; window.scene = scene; window.toon = toon; window.wearLoad = T.wearLoad;
@@ -417,13 +419,15 @@ function drawActors(list, cam) {
   list.forEach((a, i) => {
     const c = getCard(i);
     c.draw(a.key, a.draw);
-    c.mesh.visible = true; c.mesh.position.set(a.x, a.y, a.z);
-    const s = a.s || 1; c.mesh.scale.set(s * (a.flip ? -1 : 1), s, s);
+    const s = a.s || 1;
+    // anchor: place a card by where its ARTWORK sits instead of its soles. 'center' = art centred at design y500 (paper, heart, photo), 'burst' = fxBurst centre, 'top' = fxStars/fxZ (above a head). a.y is then the world height of that centre.
+    const ak = { center: 1.125, burst: 1.69, top: 2.0 }[a.anchor] || 0;
+    c.mesh.visible = true; c.mesh.position.set(a.x, a.y - ak * s, a.z); c.mesh.scale.set(s * (a.flip ? -1 : 1), s, s);
     c.mesh.rotation.set(0, Math.atan2(cam.position.x - a.x, cam.position.z - a.z) + (a.yaw || 0), a.roll || 0);
     c.mat.color.set(a.tint || '#ffffff'); c.mat.opacity = a.alpha ?? 1;
     c.mesh.castShadow = a.shadow !== false;
     c.mesh.renderOrder = a.order || 2;
-    if (a.blob !== false && a.y < DECK + 0.5) { c.blob.visible = true; c.blob.position.set(a.x, (a.ground ?? DECK) + 0.02, a.z); c.blob.scale.set(0.95 * s, 0.6 * s, 1); }
+    if (a.blob !== false && a.y - ak * s < DECK + 0.5) { c.blob.visible = true; c.blob.position.set(a.x, (a.ground ?? DECK) + 0.02, a.z); c.blob.scale.set(0.95 * s, 0.6 * s, 1); }
   });
 }
 
@@ -446,6 +450,28 @@ const swapForNd = (on) => {
   });
 };
 
+/** Look-dev helper (tools/framecheck.mjs): for frame f, list cards that are off-screen / too close / camera inside a placed model. Pure query, does not render. */
+window.SHOTS = SHOTS; window.TOTAL = TOTAL;
+window.frameReport = (f) => {
+  const S = shotAt(f), C = window.CAM_OVERRIDE || camAt(f), cam = new THREE.PerspectiveCamera(C.fov, W / H, 0.1, 2000);
+  cam.position.set(...C.pos); cam.up.set(0, 1, 0); cam.lookAt(...C.look); cam.rotateZ(rx(C.roll || 0)); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
+  const issues = [], list = [...actorsAt(f, T), ...fxAt(f, T)], v = new THREE.Vector3();
+  const label = (a) => String(a.key).slice(0, 22).replace(/[{\[].*/, '');
+  list.forEach((a) => {
+    const s = a.s || 1, ak = { center: 1.125, burst: 1.69, top: 2.0 }[a.anchor] || 0, y0 = a.y - ak * s;
+    const d = Math.hypot(a.x - C.pos[0], y0 + 1.1 * s - C.pos[1], a.z - C.pos[2]);
+    // card box: 1.35 m wide, 2.25 m tall at scale s; test its centre + 4 body points
+    let vis = 0, pts = [[0, 0.3], [0, 1.1], [0, 1.9], [-0.35, 1.1], [0.35, 1.1]];
+    const right = new THREE.Vector3(Math.cos(Math.atan2(C.pos[0] - a.x, C.pos[2] - a.z)), 0, -Math.sin(Math.atan2(C.pos[0] - a.x, C.pos[2] - a.z)));
+    for (const [dx, dy] of pts) { v.set(a.x + right.x * dx * s, y0 + dy * s, a.z + right.z * dx * s).project(cam); if (v.z < 1 && Math.abs(v.x) <= 1 && Math.abs(v.y) <= 1) vis++; }
+    if (vis === 0) issues.push({ f, shot: S.id, kind: 'offscreen', who: label(a) });
+    else if (vis < 3 && !(a.order >= 5)) issues.push({ f, shot: S.id, kind: 'mostly-cut', who: label(a), visible: vis + '/5' });
+    if (d < 1.6 && !(a.order >= 5)) issues.push({ f, shot: S.id, kind: 'too-close', who: label(a), dist: +d.toFixed(2) });
+  });
+  const p = new THREE.Vector3(...C.pos);
+  for (const o of env.placed) { if (!o.visible) continue; const b = new THREE.Box3().setFromObject(o); if (b.containsPoint(p)) issues.push({ f, shot: S.id, kind: 'camera-inside-model', who: o.name || 'placed model', at: b.min.toArray().map((n) => +n.toFixed(1)).join(',') }); }
+  return issues;
+};
 window.renderFrame = (f) => {
   const S = shotAt(f), L = lightFor(S, f), C = window.CAM_OVERRIDE || camAt(f);
   applyLight(L, f);
@@ -469,10 +495,10 @@ window.renderFrame = (f) => {
   if (window.DEBUG_ND) { const dm = new THREE.MeshBasicMaterial({ map: rtNd.texture }); const ds = fs(dm); renderer.setRenderTarget(null); renderer.render(ds, fsCam); return true; }
   // ink + grade
   const D = dofAt(f);
-  inkU.px.value = 2.5; inkU.flash.value = window.DEBUG_E ? -1 : (C.flash || 0); inkU.vig.value = L.vig ?? 0.22;
+  inkU.px.value = 2.5 * RS; inkU.flash.value = window.DEBUG_E ? -1 : (C.flash || 0); inkU.vig.value = L.vig ?? 0.22;
   renderer.setRenderTarget(rtInk); renderer.render(inkScene, fsCam);
   // lens
-  dofU.focus.value = D.focus; dofU.cinf.value = D.cinf; dofU.near.value = D.near ?? 1;
+  dofU.focus.value = D.focus; dofU.cinf.value = D.cinf * RS; dofU.near.value = D.near ?? 1;
   renderer.setRenderTarget(null); renderer.render(dofScene, fsCam);
   return true;
 };
