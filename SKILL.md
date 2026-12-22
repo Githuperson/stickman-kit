@@ -16,6 +16,16 @@ The look: flat 2D bean-head cartoon characters (canvas-drawn "cards" with plum o
 - **Assets must be CC0 / MIT / equivalent (safe for YouTube monetisation).** The kit ships Quaternius + KayKit CC0 assets; `kit/ASSETS_CATALOG.md` lists more (Kenney, Quaternius, KayKit). Verify the licence on the host page before adding anything else, and never use ripped or unlicensed models. Log every asset in `kit/ASSETS_LICENSE_LOG.md` (page, date, licence). Bundle/redistribute only CC0/MIT; non-CC0 marketplace assets (Fab, Poliigon, KitBash3D, Sketchfab CC BY...) may be used in a render only if the licence allows video and credit is given, never put into the kit. Skip Editorial and branded props.
 - Keep the user informed with a task list. Send a stills contact sheet before the long render.
 
+## Channel strategy (what separates shorts that get views from the copies)
+The format is not saturated; copies are. Channels that take off pick ONE repeatable idea and make it theirs. Apply this at intake and in Stages 2-3:
+- **One thing per channel**, sayable in a few words ("secret hideouts", "a genius who survives disasters", "why a pilot did something strange"). If the user has no channel yet, ask for it in the intake and save it in the project's `channel.md` (setup.sh creates the template); every later idea must fit it.
+- **Repeatable formula**: same idea + new object ("How a couch becomes a secret hideout"), or same character + new adventure. Offer ideas as a series, not 10 unrelated topics, once a channel concept exists.
+- **Change something** so it is not the same short everyone saw: a different narrator voice (do not default to the deep documentary voice; try 3 and say which), a new setting or character look, a new angle. Ask whether to narrate in the user's own language (the engine is language-neutral; ElevenLabs voices are multilingual).
+- **Title = a question the viewer needs answered**, never the answer: "Why he made his plane leak on purpose", not "Facts about planes". Repeat one title skeleton across the series ("Why he ...", "How a ... becomes ...").
+- **The first second decides distribution** (YouTube tests a small group first). Hook rules in Stage 3. Mute test before posting: with the sound off and the name hidden, would a viewer know it is this channel's?
+- **Series loop**: when the format is a character on a run of adventures, end with one question that sets up the next episode ("What should he escape next?"); the best comment becomes the next video. Offer it, never force it.
+- **After posting**: swiping away in the first 2 s = the hook is the problem; leaving mid-video = the story is. Change one thing per short.
+
 ## Stage 1: Intake (always first)
 If an audio file is already attached, skip to Stage 4. If a script was also given, use it for the timing.
 Otherwise ask one AskUserQuestion (or plain text if that tool is missing): **"Where are you starting from?"**
@@ -27,7 +37,7 @@ Also ask the target length if they haven't said. The default is 20-30 s; 45-60 s
 
 ## Stage 2: 10 video ideas
 Give exactly 10 ideas in one reply, numbered, and ask the user to reply with a number (or "more"). Each idea gets:
-- **Title** (5-8 words, curiosity-driven, e.g. "The Soldier Who Never Left").
+- **Title** (5-10 words, a curiosity question that does NOT contain the answer, e.g. "Why he never left his post"). If a channel concept exists in `channel.md`, reuse its title skeleton.
 - **Hook line**: the first spoken sentence, a paradox stated as fact ("A man sold the Eiffel Tower. Twice.").
 - **The twist** in one line (the ironic payoff that ends the video).
 - **Why it animates well**: the 2-3 big visual moments (a collapse, a reveal, a chase).
@@ -43,7 +53,7 @@ What makes an idea "perfect" for this format:
 
 ## Stage 3: Script (after they pick)
 Write the narration only (no stage directions in the spoken text), sized at about 3.7 words/s: 20 s ≈ 75 words, 30 s ≈ 110, 60 s ≈ 220. Formula:
-1. **Hook** (sentence 1, no setup): the absurd fact.
+1. **Hook** (sentence 1, no setup): the absurd fact, **16 words or fewer, spoken in under 4 s, never "today I'll tell you about..." / "did you know" / "have you ever"**. Test: would B beat A? (A "Today I'll tell you about a pilot" vs B "This pilot made his plane leak on purpose"). Run `python3 tools/hookcheck.py script.txt "<title>" [--phrases work/phrases.json]` and fix what it flags before presenting the script.
 2. **Setting** in 1-2 lines: when, where, who, a concrete detail.
 3. **Escalation**, 2-4 beats, each bigger. Others doubt or mock. Use one exaggeration joke.
 4. **Mystery or pivot**: "But when..." / "You see," introduces the real mechanism, often with an everyday analogy.
@@ -53,7 +63,7 @@ Use plain spoken English, contractions, sentences around 8-15 words, and numbers
 Then reply with:
 - The script in a copyable block, with the word count and estimated length.
 - A one-paragraph visual plan (the shots you'll animate).
-- Recording tips: one steady, warm narrator voice; ElevenLabs works well (a deep narrator voice, speed about 1.05-1.1, stability about 45-55 %). Mp3 or wav is fine. Leave natural pauses at sentence ends. Export without music.
+- Recording tips: one steady narrator voice that is NOT the stock deep documentary one every channel uses (pick something with character that fits the channel and say why); ElevenLabs works well (a deep narrator voice, speed about 1.05-1.1, stability about 45-55 %). Mp3 or wav is fine. Leave natural pauses at sentence ends. Export without music.
 - The ask: **"Upload the voiceover when it's ready and I'll make the full video."**
 Keep the final script text. It drives the timing in Stage 4, so no speech recognition is needed. If they recorded a changed version, ask for the final text.
 

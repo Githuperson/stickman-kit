@@ -14,4 +14,14 @@ cp "$KIT"/tools/*.mjs "$KIT"/tools/*.py "$KIT"/tools/finish.sh "$P/"
 node -e "const m=require('node:module'),fs=require('fs');fs.writeFileSync('$P/web/toonbase.js',m.stripTypeScriptTypes(fs.readFileSync('$KIT/vendor/toon.ts','utf8'),{mode:'transform'}))"
 cat "$P/web/toonbase.js" "$P/web/wear.js" "$P/web/roman.js" > "$P/web/toon.js"
 mkdir -p "$P/node_modules"; [ -e "$P/node_modules/playwright" ] || ln -sf "$(npm root -g)/playwright" "$P/node_modules/playwright"
+[ -e "$P/channel.md" ] || cat > "$P/channel.md" <<'CH'
+# Channel concept (fill this in once, reuse for every short)
+- My thing, in a few words:
+- Repeatable idea (same idea + new object / same character + new adventure):
+- Title skeleton (a question, never the answer):  e.g. "Why he ..." / "How a ... becomes ..."
+- Narrator voice (NOT the default deep documentary one) and language:
+- What I change vs everyone else (look, character, setting, voice):
+- Series question for the end card (optional):  e.g. "What should he escape next?"
+- Mute test: hide the name and sound, is it still recognisably mine?
+CH
 echo "ready: $P   (after editing the cast: cat web/toonbase.js web/wear.js web/roman.js > web/toon.js)"

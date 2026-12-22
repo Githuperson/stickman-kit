@@ -43,3 +43,9 @@ All models are `.glb` (256px webp textures, quantized; Poly Haven simplified 0.4
 - `finish.sh`: QA sheet now samples 40 tiles across the whole video (was the first ~20 s).
 - `engine/roman.js`: 13 frontier outfits (`lonely`, `lonelyIn`, `miner1-3`, `cowhand`, `editor`, `newsboy`, `lady`, `lady2`, `bride`, `groom`, `pastor`) built from the wardrobe garments.
 - `example/advert-wives`: second modern example (3 interiors, 12 animals, press/newspaper effect cards).
+
+## 21. Channel strategy layer (from a creator breakdown of channels that grew fast)
+- `SKILL.md` "Channel strategy" section: one thing per channel, repeatable formula, change something (voice, language), question-style titles that never contain the answer, series loop, mute test, how to read swipe-away data.
+- Stage 2/3 now require curiosity-question titles and a hook of at most 16 words / 4 s with no throat-clearing openers; narrator voice should not be the default documentary voice.
+- `tools/hookcheck.py script.txt "Title" [--phrases work/phrases.json]`: lints the hook and title (length, openers, answer leak, topic-label titles, speech start, hook duration).
+- `setup.sh` writes a `channel.md` template into every new project.
