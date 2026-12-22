@@ -14,7 +14,7 @@ cp "$KIT"/tools/*.mjs "$KIT"/tools/*.py "$KIT"/tools/finish.sh "$P/"
 node -e "const m=require('node:module'),fs=require('fs');fs.writeFileSync('$P/web/toonbase.js',m.stripTypeScriptTypes(fs.readFileSync('$KIT/vendor/toon.ts','utf8'),{mode:'transform'}))"
 cat "$P/web/toonbase.js" "$P/web/wear.js" "$P/web/roman.js" > "$P/web/toon.js"
 mkdir -p "$P/node_modules"; [ -e "$P/node_modules/playwright" ] || ln -sf "$(npm root -g)/playwright" "$P/node_modules/playwright"
-mkdir -p "$P/docs"; cp "$KIT"/templates/*.md "$P/docs/"; cp "$KIT/docs/GATE.md" "$KIT/docs/STYLE_NUMBERS.md" "$P/docs/"
+mkdir -p "$P/docs"; cp "$KIT"/templates/*.md "$P/docs/"; cp "$KIT/docs/GATE.md" "$KIT/docs/STYLE_NUMBERS.md" "$KIT/docs/CAMERA_STUDY.md" "$P/docs/"
 [ -e "$P/channel.md" ] || cat > "$P/channel.md" <<'CH'
 # Channel concept (fill this in once, reuse for every short)
 - My thing, in a few words:

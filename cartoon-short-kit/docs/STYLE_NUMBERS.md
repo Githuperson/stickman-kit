@@ -44,7 +44,9 @@ Quick measure (Python): convert to Lab with OpenCV (`cv2.cvtColor(img, cv2.COLOR
 | Walk | cycle 0.53 s; phase = distance / 0.6 m; bent knee and bounce |
 | Life | no breathing loops, no trembling; pop-then-settle poses (1 f snap, 6-8 f spring) |
 
-## Camera (measured with optical flow on the background, px at 1080 width)
+## Camera
+**The measured 5-fps study of our five reference shorts supersedes the table below where they differ (constant-speed pushes, not bells; no accents): see `docs/CAMERA_STUDY.md`.**
+Older table (other reference set, optical flow on the background, px at 1080 width):
 | What | Measured |
 |---|---|
 | Hard cuts in the first 8 s | 0-1; transitions go THROUGH the world (a window, under the floor) or 3-4 f dissolves |

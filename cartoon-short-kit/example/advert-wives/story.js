@@ -2,7 +2,7 @@
 // Phrase frames: 0-195 hook | 215-297 "1800s America" | 318-431 "moved west for gold" | 448-471 "land and a fresh start" | 476-620 "HUGE problem, more men than women"
 // 625-695 "ridiculously difficult" | 717-733 "Their solution?" | 749-805 "Newspaper marriage adverts!" | 820-968 "describe themselves, jobs, land, wife"
 // 989-1080 "letters, photographs" | 1094-1172 "if they liked each other... get married" | 1192-1303 "Forget Tinder... swiping through the newspaper"
-import { camFromKeys, M as Mo, idle, blinkAt, q, ramp, clamp, lerp } from './motion.js';
+import { camFromKeys, camChain, M as Mo, idle, blinkAt, q, ramp, clamp, lerp } from './motion.js';
 
 export const FPS = 30, TOTAL = 1304, DECK = 6;
 const Y = DECK;
@@ -50,22 +50,24 @@ const CAB = [90, 0], PAR = [90, 40], OFF = [90, -40];
 // ---------- cameras ----------
 const K = (f, pos, look, fov, extra = {}) => ({ f, pos, look, fov, ...extra });
 // group x for the trail march (shot 'trail')
-const trailX = (f) => -16 + (f - 311) * 0.055;
+const trailX = (f) => -16 + (f - 311) * 0.04;   // 1.2 m/s: slow enough for a study-rate pan (<= 0.145 frame-widths/s) to follow the men
+// Cameras follow the reference-short study (docs/CAMERA_STUDY.md): every shot is a constant-speed push / pull / pan at the measured rates, easing out only at its end. No kicks, no rests.
+//   start pose + moves[]: move 'push' (toward look) | 'pull' (away) | 'pan' (sideways), pct = zoom %/s (push median 9.3, p90 22; pull median 8.7), drift = [right, up] frame-widths/s (pan median 0.043, p90 0.145).
 const CAMS = {
-  cabin: [K(0, [CAB[0] - 2.6, 7.7, CAB[1] + 8.5], [CAB[0] + 0.3, 7.2, CAB[1]], 42), K(120, [CAB[0] - 1.0, 7.7, CAB[1] + 5.8], [CAB[0] + 0.45, 7.3, CAB[1] - 0.2], 35), K(205, [CAB[0] - 0.2, 7.55, CAB[1] + 4.6], [CAB[0] + 0.4, 7.5, CAB[1]], 28)],
-  town: [K(206, [-34, 22, 36], [0, 7, 0], 50), K(310, [-9, 9.3, 14], [0, 7.4, 0], 42, { ease: 'easeOut' })],
-  trail: [K(311, [-16, 7.9, -23.5], [-16, 7.7, -35.5], 46), K(447, [-8.5, 8.0, -23.8], [-8.5, 7.8, -35.5], 44)],
-  land: [K(448, [-12, 7.5, -27], [0, 8.4, -48], 46), K(475, [-12, 8.7, -26], [1, 8.9, -49], 52)],
-  ratio: [K(476, [-0.9, 7.5, 8.6], [-0.9, 7.6, 3.0], 30), K(560, [0, 9.2, 15], [0, 7.2, -0.6], 46), K(624, [0, 10.2, 21], [0, 7.2, -0.6], 48)],
-  reject: [K(625, [0.0, 7.4, 6.8], [0, 7.4, 0], 34), K(715, [1.0, 7.8, 8.4], [1.2, 7.4, 0], 36)],
-  press: [K(716, [OFF[0] - 3, 7.8, OFF[1] + 8.5], [OFF[0] + 0.3, 7.6, OFF[1]], 42), K(748, [OFF[0] + 0.2, 7.9, OFF[1] + 7.0], [OFF[0] + 0.5, 7.9, OFF[1] - 0.2], 38), K(815, [OFF[0] + 0.7, 8.0, OFF[1] + 6.6], [OFF[0] + 0.6, 8.0, OFF[1] - 0.2], 36)],
-  write: [K(816, [CAB[0] + 0.6, 7.6, CAB[1] + 6.0], [CAB[0] + 1.0, 7.5, CAB[1]], 38), K(968, [CAB[0] + 1.2, 7.9, CAB[1] + 5.6], [CAB[0] + 1.2, 7.8, CAB[1] - 0.4], 40), K(980, [CAB[0] + 1.2, 7.9, CAB[1] + 5.6], [CAB[0] + 1.2, 7.8, CAB[1] - 0.4], 40)],
-  reply: [K(981, [PAR[0] + 2.8, 7.8, PAR[1] + 7.0], [PAR[0] + 0.1, 7.4, PAR[1]], 40), K(1055, [PAR[0] + 1.2, 7.7, PAR[1] + 5.4], [PAR[0] + 0.1, 7.5, PAR[1]], 32)],
-  mail: [K(1056, [-24, 8.3, 9], [-27, 7.8, 0], 46), K(1093, [24, 8.3, 9], [17, 7.8, 0], 46)],
-  wed: [K(1094, [-3.8, 7.0, 11.5], [0, 8.2, 0], 40), K(1172, [-1.0, 7.5, 8.6], [0, 8.0, 0], 30), K(1185, [-0.9, 7.6, 8.4], [0, 8.0, 0], 28)],
-  swipe: [K(1186, [1.2, 7.7, 6.6], [0.5, 7.8, 0], 36), K(1284, [1.4, 7.8, 6.2], [0.6, 7.9, 0], 34), K(1303, [0.0, 13, 16.5], [0, 8.2, 0], 50, { ease: 'easeOut' })],
+  cabin:  { start: { pos: [CAB[0] - 2.6, 7.7, CAB[1] + 8.5], look: [CAB[0] + 0.3, 7.2, CAB[1]], fov: 42 }, segs: [{ b: 205, move: 'push', pct: 8, drift: [0.012, 0] }] },
+  town:   { start: { pos: [-34, 22, 36], look: [0, 7, 0], fov: 50 }, segs: [{ b: 310, move: 'push', pct: 22 }] },
+  trail:  { start: { pos: [-16, 7.4, -19.5], look: [-16, 8.5, -35.5], fov: 46 }, segs: [{ b: 447, move: 'push', pct: 4, drift: [0.12, 0] }] },
+  land:   { start: { pos: [-12, 7.5, -27], look: [0, 8.4, -48], fov: 46 }, segs: [{ b: 475, move: 'pull', pct: 9, drift: [0.06, 0.01] }] },
+  ratio:  { start: { pos: [-0.9, 7.5, 8.6], look: [-0.9, 7.6, 3.0], fov: 34 }, segs: [{ b: 560, move: 'pull', pct: 22 }, { b: 624, move: 'pull', pct: 9 }] },
+  reject: { start: { pos: [0.0, 7.4, 6.8], look: [0, 7.4, 0], fov: 34 }, segs: [{ b: 715, move: 'push', pct: 9 }] },
+  press:  { start: { pos: [OFF[0] - 3, 7.8, OFF[1] + 8.5], look: [OFF[0] + 0.3, 7.6, OFF[1]], fov: 42 }, segs: [{ b: 815, move: 'push', pct: 8 }] },
+  write:  { start: { pos: [CAB[0] + 0.6, 7.6, CAB[1] + 6.0], look: [CAB[0] + 1.0, 7.5, CAB[1]], fov: 38 }, segs: [{ b: 980, move: 'push', pct: 6, drift: [0.02, 0] }] },
+  reply:  { start: { pos: [PAR[0] + 2.8, 7.8, PAR[1] + 7.0], look: [PAR[0] + 0.1, 7.4, PAR[1]], fov: 40 }, segs: [{ b: 1055, move: 'push', pct: 11 }] },
+  mail:   { start: { pos: [-24, 8.3, 9], look: [-27, 7.8, 0], fov: 46 }, segs: [{ b: 1093, move: 'pan', drift: [0.14, 0] }] },
+  wed:    { start: { pos: [-3.8, 7.0, 11.5], look: [0, 8.2, 0], fov: 40 }, segs: [{ b: 1185, move: 'push', pct: 10 }] },
+  swipe:  { start: { pos: [1.2, 7.7, 6.6], look: [0.5, 7.8, 0], fov: 36 }, segs: [{ b: 1262, move: 'push', pct: 7, taper: 0.3 }, { b: 1303, move: 'pull', pct: 18 }] },
 };
-export const camAt = (f) => camFromKeys(CAMS[shotAt(f).id], f, { creep: 0.0008, kicks: [{ f: 497, a: 0.25 }, { f: 1300, a: 0.12 }] });
+export const camAt = (f) => { const S = shotAt(f), c = CAMS[S.id]; return camChain(f, c.start, c.segs, S.a); };
 export const dofAt = (f) => {
   const S = shotAt(f), C = camAt(f);
   const FOC = { cabin: [CAB[0] + 0.3, 7.3, CAB[1]], town: [0, 7.4, 0], trail: [trailX(f), 7.7, -34], land: [-6, 8, -40], ratio: [0, 7.5, 0], reject: [0, 7.4, 0], press: [OFF[0] + 0.5, 7.8, OFF[1]], write: [CAB[0] + 1.2, 7.6, CAB[1] - 0.2], reply: [PAR[0] + 0.1, 7.5, PAR[1]], mail: [lerp(-27, 17, Mo.smooth(clamp((f - 1056) / 37))), 7.7, 0], wed: [0, 8.0, 0], swipe: [0.2, 7.8, 0] };
@@ -220,7 +222,7 @@ export const updateWorld = (f, W) => {
   // dog sleeps by the cabin stove, trots in town, sits at the wedding
   if (S.id === 'cabin' || S.id === 'write') R.pose(A.ShibaInu, { x: CAB[0] - 1.8, y: Y, z: CAB[1] + 1.8, yaw: 0.8, s: 0.27, blend: [['Idle_2', t, 1]] });
   else if (S.id === 'town') { const u = clamp((f - 206) / 104); R.pose(A.ShibaInu, { x: -14 + 22 * u, y: Y, z: 4.5, yaw: Math.PI / 2, s: 0.27, blend: [['Walk', t, 1]] }); }
-  else if (S.id === 'trail') R.pose(A.ShibaInu, { x: trailX(f) + 1.0, y: Y, z: -31.8, yaw: Math.PI / 2, s: 0.27, blend: [['Walk', t * 1.4, 1]] });
+  else if (S.id === 'trail') R.pose(A.ShibaInu, { x: trailX(f) + 1.0, y: Y, z: -31.8, yaw: Math.PI / 2, s: 0.27, blend: [['Walk', t * 1.0, 1]] });
   else if (S.id === 'reject') R.pose(A.ShibaInu, { x: 3.2, y: Y, z: 3.6, yaw: -0.4, s: 0.27, blend: [['Idle', t, 1]] });
   else if (S.id === 'wed') R.pose(A.ShibaInu, { x: 1.4, y: Y, z: 3.2, yaw: 0.2, s: 0.27, blend: [['Idle_2', t, 1]] });
   else if (S.id === 'swipe') R.pose(A.ShibaInu, { x: -2.6, y: Y, z: 3.4, yaw: 0.5, s: 0.27, blend: [['Idle', t, 1]] });
@@ -234,8 +236,8 @@ export const updateWorld = (f, W) => {
   R.pose(A.Husky, { x: S.id === 'ratio' ? 6.5 : 400, y: Y, z: 3.4, yaw: -0.8, s: 0.27, blend: [['Idle', t + 3, 1]], visible: S.id === 'ratio' });
   // trail: horse pulls the wagon (wagon is a placed model moved here), donkey + bull follow
   const tx = trailX(f), onTrail = S.id === 'trail';
-  R.pose(A.Horse, { x: onTrail ? tx + 3.0 : 400, y: Y, z: -36.4, yaw: Math.PI / 2, s: 0.54, blend: [['Walk', t * 1.1, 1]], visible: onTrail });
-  R.pose(A.Bull, { x: onTrail ? tx - 3.4 : 400, y: Y, z: -35.4, yaw: Math.PI / 2, s: 0.5, blend: [['Walk', t * 1.0, 1]], visible: onTrail });
+  R.pose(A.Horse, { x: onTrail ? tx + 3.0 : 400, y: Y, z: -36.4, yaw: Math.PI / 2, s: 0.54, blend: [['Walk', t * 0.8, 1]], visible: onTrail });
+  R.pose(A.Bull, { x: onTrail ? tx - 3.4 : 400, y: Y, z: -35.4, yaw: Math.PI / 2, s: 0.5, blend: [['Walk', t * 0.73, 1]], visible: onTrail });
   // wolf + fox + deer + stag watch from the trees on the trail / land
   R.pose(A.Wolf, { x: onTrail ? tx + 9 : 400, y: Y, z: -43, yaw: -0.5, s: 0.3, blend: [['Idle', t, 1]], visible: onTrail });
   R.pose(A.Fox, { x: onTrail ? tx - 6 : 400, y: Y, z: -42, yaw: 0.6, s: 0.3, blend: [['Idle', t + 1, 1]], visible: onTrail });
@@ -282,8 +284,8 @@ export const actorsAt = (f, T) => {
     }
     case 'trail': {
       const gx = trailX(f);
-      [['miner1', -1.6, 41], ['miner3', -0.6, 42], ['miner2', 0.8, 43], ['cowhand', 1.9, 44]].forEach(([who, dx, seed], i) => out.push(perf(T, f, who, seed, [['Walk_Carry_Loop', (f - 311 + i * 5) / 30 * 1.0, 1]], { pos: [gx + dx, Y, -33.2 - (i % 2) * 0.7], view: 80, expr: f > 395 && who === 'miner1' ? 'laugh' : 'smile', tintC: tint, opt: { amount: 0.8 } })));
-      out.push(perf(T, f, 'lonely', 45, [['Walk_Loop', (f - 311) / 30, 1]], { pos: [gx - 2.6, Y, -33.0], view: 80, expr: f < 380 ? 'smile' : 'laugh', tintC: tint }));
+      [['miner1', -1.6, 41], ['miner3', -0.6, 42], ['miner2', 0.8, 43], ['cowhand', 1.9, 44]].forEach(([who, dx, seed], i) => out.push(perf(T, f, who, seed, [['Walk_Carry_Loop', (f - 311 + i * 5) / 30 * 0.73, 1]], { pos: [gx + dx, Y, -33.2 - (i % 2) * 0.7], view: 80, expr: f > 395 && who === 'miner1' ? 'laugh' : 'smile', tintC: tint, opt: { amount: 0.8 } })));
+      out.push(perf(T, f, 'lonely', 45, [['Walk_Loop', (f - 311) / 30 * 0.73, 1]], { pos: [gx - 2.6, Y, -33.0], view: 80, expr: f < 380 ? 'smile' : 'laugh', tintC: tint }));
       break;
     }
     case 'land': {
