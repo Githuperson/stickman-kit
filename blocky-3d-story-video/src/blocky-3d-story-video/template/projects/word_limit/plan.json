@@ -1,0 +1,312 @@
+{
+ "names": [
+  "Ruby"
+ ],
+ "captionStyle": {
+  "mode": "word",
+  "size": 38
+ },
+ "scenes": {
+  "hall": {
+   "set": "hallway",
+   "look": "BRIGHT_ROOM"
+  },
+  "class": {
+   "set": "classroom",
+   "look": "BRIGHT_ROOM",
+   "setParams": {
+    "sign": "WORDS LEFT: 100"
+   }
+  },
+  "yard": {
+   "set": "school",
+   "look": "SUNNY",
+   "setParams": {
+    "sign": "OAKVIEW HIGH"
+   }
+  },
+  "swing": {
+   "set": "playground",
+   "look": "SUNNY",
+   "items": [
+    {
+     "kind": "blossomTree",
+     "pos": [
+      -10,
+      -9
+     ],
+     "h": 10
+    }
+   ]
+  },
+  "gym": {
+   "set": "gym",
+   "look": "BRIGHT_ROOM",
+   "crowds": [
+    {
+     "palette": "school",
+     "count": 24,
+     "area": [
+      -14,
+      -20,
+      14,
+      -10
+     ]
+    }
+   ]
+  }
+ },
+ "beats": [
+  {
+   "text": "At my school, you only get one hundred words a day.",
+   "scene": "yard",
+   "place": {
+    "zed": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "zed",
+     "do": "tag",
+     "at": "w6",
+     "style": "ring",
+     "text": "100"
+    },
+    {
+     "who": "zed",
+     "do": "talk",
+     "at": "w0"
+    },
+    {
+     "who": "zed",
+     "do": "clip",
+     "at": "w4",
+     "clip": "handsOut"
+    }
+   ]
+  },
+  {
+   "text": "Use them all and your mouth stays shut.",
+   "scene": "class",
+   "place": {
+    "zed": [
+     -2,
+     0,
+     20
+    ],
+    "sir": [
+     2.6,
+     0,
+     -25
+    ]
+   },
+   "do": [
+    {
+     "who": "zed",
+     "do": "tag",
+     "at": "w0",
+     "style": "ring",
+     "text": "67"
+    },
+    {
+     "who": "sir",
+     "do": "talk",
+     "at": "w0"
+    },
+    {
+     "who": "zed",
+     "do": "face",
+     "at": "w4",
+     "face": "shocked"
+    }
+   ]
+  },
+  {
+   "text": "And Ruby? She has one hundred and nine thousand.",
+   "scene": "hall",
+   "place": {
+    "ruby": [
+     0,
+     0,
+     0
+    ],
+    "zed": [
+     6,
+     -5,
+     -30
+    ]
+   },
+   "do": [
+    {
+     "who": "ruby",
+     "do": "tag",
+     "at": "w3",
+     "style": "crown",
+     "text": "109,000"
+    },
+    {
+     "who": "ruby",
+     "do": "face",
+     "at": "w3",
+     "face": "smug"
+    }
+   ],
+   "focus": "ruby"
+  },
+  {
+   "text": "I wanted to ask her to the dance.",
+   "scene": "swing",
+   "place": {
+    "zed": [
+     -2.6,
+     0,
+     40
+    ],
+    "ruby": [
+     2.8,
+     -1,
+     -40
+    ]
+   },
+   "do": [
+    {
+     "who": "zed",
+     "do": "tag",
+     "at": "w0",
+     "style": "ring",
+     "text": "41"
+    },
+    {
+     "who": "zed",
+     "do": "face",
+     "at": "w0",
+     "face": "nervous"
+    },
+    {
+     "who": "zed",
+     "do": "clip",
+     "at": "w3",
+     "clip": "handToChin"
+    }
+   ],
+   "title": {
+    "text": "WILL YOU...",
+    "word": 3,
+    "color": "#ff5aa8"
+   }
+  },
+  {
+   "text": "So plan three was to practise on the football star.",
+   "scene": "hall",
+   "place": {
+    "zed": [
+     -2.2,
+     0,
+     25
+    ],
+    "jock": [
+     2.4,
+     0,
+     -25
+    ]
+   },
+   "do": [
+    {
+     "who": "zed",
+     "do": "tag",
+     "at": "w0",
+     "style": "ring",
+     "text": "26"
+    },
+    {
+     "who": "zed",
+     "do": "talk",
+     "at": "w0"
+    },
+    {
+     "who": "jock",
+     "do": "face",
+     "at": "w7",
+     "face": "laugh"
+    }
+   ],
+   "title": {
+    "text": "PLAN 3",
+    "word": 1,
+    "color": "#3fdc6a"
+   }
+  },
+  {
+   "text": "By graduation I had one word left.",
+   "scene": "gym",
+   "place": {
+    "zed": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "zed",
+     "do": "tag",
+     "at": "w6",
+     "style": "burst",
+     "text": "1"
+    },
+    {
+     "who": "zed",
+     "do": "face",
+     "at": "w0",
+     "face": "worried"
+    }
+   ]
+  },
+  {
+   "text": "And I used it to scream AHHHHH!",
+   "scene": "gym",
+   "place": {
+    "zed": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "zed",
+     "do": "tag",
+     "at": "w0",
+     "style": "burst",
+     "text": "1"
+    },
+    {
+     "who": "zed",
+     "do": "face",
+     "at": "w6",
+     "face": "panic"
+    },
+    {
+     "who": "zed",
+     "do": "clip",
+     "at": "w6",
+     "clip": "handsOnHead"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "cam": "medium"
+    },
+    {
+     "at": "w6",
+     "cam": "close"
+    }
+   ]
+  }
+ ],
+ "audio": "audio/word_limit.wav"
+}

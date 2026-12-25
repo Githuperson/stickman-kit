@@ -1,0 +1,58 @@
+{
+ "me": {
+  "skin": "#f0c8a0",
+  "hair": {
+   "style": "messy",
+   "color": "#8a3a1c"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "varsity",
+    "color": "#5a6a2c",
+    "strip": "#17171c"
+   },
+   "legs": {
+    "color": "#2a2f48",
+    "shoes": "#16161c"
+   }
+  }
+ },
+ "max": {
+  "skin": "#d7a07c",
+  "hair": {
+   "style": "quiff",
+   "color": "#17120f"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "jersey",
+    "color": "#b01c24",
+    "trim": "#f4f2ee"
+   },
+   "legs": {
+    "color": "#9aa0b0",
+    "shoes": "#16161c"
+   }
+  },
+  "print": {
+   "text": "FALCONS"
+  }
+ },
+ "gran": {
+  "skin": "#9cc47a",
+  "hair": {
+   "style": "long",
+   "color": "#e8e6ee"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "plain",
+    "color": "#8a6ab8"
+   },
+   "legs": {
+    "color": "#c8b8a0",
+    "shoes": "#16161c"
+   }
+  }
+ }
+}

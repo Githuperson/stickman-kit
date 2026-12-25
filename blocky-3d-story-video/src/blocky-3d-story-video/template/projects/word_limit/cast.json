@@ -1,0 +1,83 @@
+{
+ "zed": {
+  "skin": "#f0d0b0",
+  "hair": {
+   "style": "spikyBig",
+   "color": "#9a20e0"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "stripes",
+    "color": "#16161c",
+    "color2": "#16161c"
+   },
+   "legs": {
+    "color": "#a8bccc",
+    "shoes": "#16161c"
+   }
+  }
+ },
+ "ruby": {
+  "skin": "#f0d0b0",
+  "hair": {
+   "style": "twinTails",
+   "color": "#e81c28"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "suit",
+    "color": "#1a1a20",
+    "shirt": "#1a1a20",
+    "tie": "#d8242c"
+   },
+   "legs": {
+    "color": "#f4f2ee",
+    "shoes": "#16161c"
+   }
+  }
+ },
+ "sir": {
+  "skin": "#e8c6a2",
+  "hair": {
+   "style": "quiff",
+   "color": "#c9a878"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "suit",
+    "color": "#7a9a80",
+    "tie": "#2a6a4a"
+   },
+   "legs": {
+    "color": "#2b2f3a",
+    "shoes": "#16161c"
+   }
+  },
+  "accessories": [
+   {
+    "kind": "glasses"
+   }
+  ]
+ },
+ "jock": {
+  "skin": "#c98f66",
+  "hair": {
+   "style": "curly",
+   "color": "#c9a878"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "jersey",
+    "color": "#8a1c2c",
+    "trim": "#f4f2ee"
+   },
+   "legs": {
+    "color": "#8fa8c0",
+    "shoes": "#16161c"
+   }
+  },
+  "print": {
+   "text": "32"
+  }
+ }
+}

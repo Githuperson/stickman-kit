@@ -25,6 +25,17 @@ WHAT YOU NEED
     (it downloads the video libraries, a headless browser of about 130 MB and a speech model)
 
 
+WHAT IS NEW (merged with ideas from town-story-engine)
+------------------------------------------------------
+  - Bright Roblox-style story-short look: 9:16, school / street / party / bus / track sets, about 60 props
+  - Counters, crowns, "+$1" coins over heads, big titles, one-word or phrase captions with red shouting
+  - Automatic staging from a short plan.json, a face-visibility checker, free text-to-speech
+  - Optional real Roblox-style avatars, downloaded from town-story-engine on demand (not stored here)
+  - Three demo stories in template/projects: town_money, word_limit, zombie_bus
+  Details: references/story-shorts.md inside the skill. The editable source is in src/.
+  If you already have a studio folder, the skill will not overwrite it: start a new one to get these features.
+
+
 HOW TO INSTALL
 --------------
   1. In the Claude desktop app, open Settings, go to the skills section, and add  blocky-3d-story-video.skill

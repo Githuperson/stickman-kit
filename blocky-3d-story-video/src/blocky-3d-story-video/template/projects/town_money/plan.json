@@ -1,0 +1,346 @@
+{
+ "names": [
+  "Ollie"
+ ],
+ "captionStyle": {
+  "mode": "word",
+  "color": "#fff27a",
+  "size": 42
+ },
+ "scenes": {
+  "bank": {
+   "set": "plaza",
+   "look": "SUNNY",
+   "setParams": {
+    "sign": "NAME BANK"
+   },
+   "crowds": [
+    {
+     "palette": "town",
+     "count": 14,
+     "area": [
+      -12,
+      -18,
+      12,
+      -12
+     ],
+     "facing": 0,
+     "walk": 0.8,
+     "walkDir": 90,
+     "bothWays": true
+    }
+   ]
+  },
+  "street": {
+   "set": "suburb",
+   "look": "SUNNY"
+  },
+  "party": {
+   "set": "partyRoom",
+   "look": "BRIGHT_ROOM",
+   "setParams": {
+    "sign": "MY PARTY"
+   }
+  },
+  "night": {
+   "set": "court",
+   "look": "NIGHT_BLUE"
+  },
+  "score": {
+   "set": "court",
+   "look": "SUNNY",
+   "items": [
+    {
+     "kind": "scoreboard",
+     "pos": [
+      2.4,
+      -9
+     ],
+     "text": "BLUE   PARTY\n50       0"
+    }
+   ]
+  }
+ },
+ "beats": [
+  {
+   "text": "In this town, you get one dollar every time someone says your name.",
+   "scene": "bank",
+   "place": {
+    "rich": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "rich",
+     "do": "face",
+     "at": "w0",
+     "face": "happyArcs"
+    },
+    {
+     "who": "rich",
+     "do": "tag",
+     "at": "w5",
+     "style": "coins"
+    },
+    {
+     "who": "rich",
+     "do": "clip",
+     "at": "w8",
+     "clip": "armsUp"
+    }
+   ]
+  },
+  {
+   "text": "The lady next door says hers all day.",
+   "scene": "street",
+   "place": {
+    "lady": [
+     -2,
+     0,
+     20
+    ],
+    "ollie": [
+     2.4,
+     0,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "lady",
+     "do": "talk",
+     "at": "w0"
+    },
+    {
+     "who": "lady",
+     "do": "tag",
+     "at": "w5",
+     "style": "coins"
+    },
+    {
+     "who": "ollie",
+     "do": "face",
+     "at": "w4",
+     "face": "deadpan"
+    }
+   ]
+  },
+  {
+   "text": "But me? My name is Ollie, and nobody has ever said it.",
+   "scene": "party",
+   "place": {
+    "ollie": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "ollie",
+     "do": "talk",
+     "at": "w0"
+    },
+    {
+     "who": "ollie",
+     "do": "face",
+     "at": "w1",
+     "face": "worried"
+    },
+    {
+     "who": "ollie",
+     "do": "face",
+     "at": "w7",
+     "face": "crying"
+    },
+    {
+     "who": "ollie",
+     "do": "tag",
+     "at": "w7",
+     "style": "big",
+     "text": "$0",
+     "color": "#ff5a50"
+    }
+   ]
+  },
+  {
+   "text": "So I threw a party and wrote it on my chest.",
+   "scene": "party",
+   "place": {
+    "ollie": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "ollie",
+     "do": "face",
+     "at": "w0",
+     "face": "bigHappy"
+    },
+    {
+     "who": "ollie",
+     "do": "clip",
+     "at": "w5",
+     "clip": "handsOut"
+    }
+   ],
+   "title": {
+    "text": "PLAN 1",
+    "word": 2
+   }
+  },
+  {
+   "text": "Eighty people came. Eighty dollars!",
+   "scene": "party",
+   "do": [
+    {
+     "who": "ollie",
+     "do": "face",
+     "at": "w2",
+     "face": "laugh"
+    },
+    {
+     "who": "ollie",
+     "do": "clip",
+     "at": "w3",
+     "clip": "armsUp"
+    },
+    {
+     "who": "ollie",
+     "do": "tag",
+     "at": "w3",
+     "style": "coins",
+     "text": "+$80"
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "town",
+     "count": 18,
+     "area": [
+      -13,
+      -9,
+      13,
+      -4
+     ],
+     "cheer": 0.8,
+     "mood": "cheer"
+    }
+   ]
+  },
+  {
+   "text": "Then the big guy challenged me to a game.",
+   "scene": "night",
+   "place": {
+    "coach": [
+     -2.6,
+     0,
+     30
+    ],
+    "ollie": [
+     2.6,
+     0,
+     -30
+    ]
+   },
+   "do": [
+    {
+     "who": "coach",
+     "do": "face",
+     "at": "w0",
+     "face": "evilGrin"
+    },
+    {
+     "who": "coach",
+     "do": "clip",
+     "at": "w3",
+     "clip": "point"
+    },
+    {
+     "who": "ollie",
+     "do": "face",
+     "at": "w5",
+     "face": "shocked"
+    }
+   ],
+   "items": [
+    {
+     "kind": "ball",
+     "pos": [
+      -0.8,
+      2.6,
+      0.8
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Fifty points to zero.",
+   "scene": "score",
+   "place": {
+    "ollie": [
+     -2.2,
+     2,
+     15
+    ]
+   },
+   "do": [
+    {
+     "who": "ollie",
+     "do": "face",
+     "at": "w0",
+     "face": "dead"
+    },
+    {
+     "who": "ollie",
+     "do": "clip",
+     "at": "w3",
+     "clip": "slump"
+    }
+   ]
+  },
+  {
+   "text": "But the whole town was shouting OLLIE!",
+   "scene": "bank",
+   "place": {
+    "ollie": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "ollie",
+     "do": "face",
+     "at": "w6",
+     "face": "laugh"
+    },
+    {
+     "who": "ollie",
+     "do": "clip",
+     "at": "w6",
+     "clip": "armsUp"
+    },
+    {
+     "who": "ollie",
+     "do": "tag",
+     "at": "w6",
+     "style": "coins",
+     "text": "+$$$"
+    }
+   ],
+   "title": {
+    "text": "$1,000,000",
+    "word": 6
+   }
+  }
+ ],
+ "audio": "audio/town_money.wav"
+}

@@ -1,0 +1,371 @@
+{
+ "names": [
+  "Max"
+ ],
+ "captionStyle": {
+  "mode": "phrase",
+  "shoutColor": "#ff2a2a",
+  "size": 30
+ },
+ "scenes": {
+  "bed": {
+   "set": "bedroom",
+   "look": "BRIGHT_ROOM"
+  },
+  "road": {
+   "set": "road",
+   "look": "SUNSET"
+  },
+  "yard": {
+   "set": "backyard",
+   "look": "DUSK_GREEN",
+   "items": [
+    {
+     "kind": "trampoline",
+     "pos": [
+      3,
+      -6
+     ]
+    }
+   ]
+  },
+  "track": {
+   "set": "track",
+   "look": "DUSK_GREEN",
+   "setParams": {
+    "sign": "FALCON HIGH"
+   }
+  },
+  "bus": {
+   "set": "busInside",
+   "look": "BRIGHT_ROOM"
+  }
+ },
+ "beats": [
+  {
+   "text": "I checked my phone, and the whole town had turned.",
+   "scene": "bed",
+   "place": {
+    "me": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "face",
+     "at": "w0",
+     "face": "blank"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": "w6",
+     "face": "shocked"
+    },
+    {
+     "who": "me",
+     "do": "clip",
+     "at": "w6",
+     "clip": "handsOnHead"
+    }
+   ]
+  },
+  {
+   "text": "Hundreds of them, walking STRAIGHT TOWARD US!",
+   "scene": "road",
+   "place": {
+    "me": [
+     -2,
+     2,
+     10
+    ],
+    "max": [
+     2.2,
+     2,
+     -10
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "face",
+     "at": "w4",
+     "face": "panic"
+    },
+    {
+     "who": "max",
+     "do": "face",
+     "at": "w4",
+     "face": "panic"
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "zombie",
+     "count": 60,
+     "area": [
+      -8,
+      -50,
+      8,
+      -10
+     ],
+     "mood": "stunned",
+     "walk": 1,
+     "walkDir": 0,
+     "facing": 0,
+     "speed": 0.05
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "cam": "high"
+    },
+    {
+     "at": "w4",
+     "cam": "medium",
+     "on": "me"
+    }
+   ]
+  },
+  {
+   "text": "Max jumped my fence and landed on the trampoline.",
+   "scene": "yard",
+   "place": {
+    "max": [
+     -6,
+     -2,
+     60
+    ],
+    "me": [
+     -9,
+     1,
+     70
+    ]
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "run",
+     "at": "w0",
+     "to": [
+      0,
+      -3
+     ]
+    },
+    {
+     "who": "max",
+     "do": "clip",
+     "at": "w4",
+     "clip": "jump"
+    }
+   ],
+   "focus": "max"
+  },
+  {
+   "text": "Mrs. Potts from next door was right behind him.",
+   "scene": "road",
+   "place": {
+    "gran": [
+     0,
+     0,
+     0
+    ],
+    "me": [
+     4.4,
+     -3,
+     -15
+    ]
+   },
+   "do": [
+    {
+     "who": "gran",
+     "do": "face",
+     "at": "w0",
+     "face": "dead"
+    },
+    {
+     "who": "gran",
+     "do": "clip",
+     "at": "w0",
+     "clip": "handsOut"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": "w0",
+     "face": "nervous"
+    }
+   ],
+   "focus": "gran"
+  },
+  {
+   "text": "RUN! GET TO THE TRACK!",
+   "scene": "track",
+   "place": {
+    "me": [
+     -4,
+     0,
+     90
+    ],
+    "max": [
+     -8,
+     -1.5,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "run",
+     "at": "w0",
+     "to": [
+      8,
+      0
+     ]
+    },
+    {
+     "who": "max",
+     "do": "run",
+     "at": "w0",
+     "to": [
+      4,
+      -1.5
+     ]
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": "w0",
+     "face": "scream"
+    },
+    {
+     "who": "max",
+     "do": "face",
+     "at": "w0",
+     "face": "panic"
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "zombie",
+     "count": 26,
+     "area": [
+      -34,
+      -6,
+      -14,
+      4
+     ],
+     "mood": "stunned",
+     "walk": 1,
+     "walkDir": 90,
+     "facing": 90,
+     "run": true,
+     "speed": 0.12
+    }
+   ]
+  },
+  {
+   "text": "The last bus was waiting with its doors open.",
+   "scene": "road",
+   "place": {
+    "max": [
+     -4,
+     3,
+     30
+    ]
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "face",
+     "at": "w0",
+     "face": "shocked"
+    },
+    {
+     "who": "max",
+     "do": "clip",
+     "at": "w3",
+     "clip": "point"
+    }
+   ],
+   "items": [
+    {
+     "kind": "bus",
+     "pos": [
+      34,
+      -12
+     ],
+     "to": [
+      6,
+      -12
+     ],
+     "yaw": 180
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "cam": "wide"
+    }
+   ]
+  },
+  {
+   "text": "Then my twin grabbed my hand. GOOD MORNING TWIN!",
+   "scene": "bus",
+   "place": {
+    "me": [
+     0,
+     -2,
+     0
+    ],
+    "max": [
+     2.6,
+     -6,
+     -10
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "face",
+     "at": "w0",
+     "face": "trollGrin"
+    },
+    {
+     "who": "me",
+     "do": "clip",
+     "at": "w3",
+     "clip": "reachForward"
+    },
+    {
+     "who": "max",
+     "do": "face",
+     "at": "w5",
+     "face": "panic"
+    },
+    {
+     "who": "me",
+     "do": "talk",
+     "at": "w0"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "cam": "medium",
+     "on": "me"
+    },
+    {
+     "at": "w5",
+     "cam": "close",
+     "on": "me"
+    }
+   ]
+  }
+ ],
+ "audio": "audio/zombie_bus.wav"
+}
