@@ -1,6 +1,6 @@
 {
  "me": {
-  "skin": "#f0c8a0",
+  "skin": "#c98f66",
   "hair": {
    "style": "messy",
    "color": "#8a3a1c"
@@ -15,10 +15,11 @@
     "color": "#2a2f48",
     "shoes": "#16161c"
    }
-  }
+  },
+  "model": "remy"
  },
  "max": {
-  "skin": "#d7a07c",
+  "skin": "#8d5a3b",
   "hair": {
    "style": "quiff",
    "color": "#17120f"
@@ -34,9 +35,7 @@
     "shoes": "#16161c"
    }
   },
-  "print": {
-   "text": "FALCONS"
-  }
+  "model": "kai"
  },
  "gran": {
   "skin": "#9cc47a",
@@ -53,6 +52,7 @@
     "color": "#c8b8a0",
     "shoes": "#16161c"
    }
-  }
+  },
+  "model": "grandma"
  }
 }

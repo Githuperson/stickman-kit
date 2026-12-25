@@ -1,6 +1,6 @@
 {
  "zed": {
-  "skin": "#f0d0b0",
+  "skin": "#f5cdb0",
   "hair": {
    "style": "spikyBig",
    "color": "#9a20e0"
@@ -15,10 +15,11 @@
     "color": "#a8bccc",
     "shoes": "#16161c"
    }
-  }
+  },
+  "model": "dex"
  },
  "ruby": {
-  "skin": "#f0d0b0",
+  "skin": "#f5cdb0",
   "hair": {
    "style": "twinTails",
    "color": "#e81c28"
@@ -34,10 +35,11 @@
     "color": "#f4f2ee",
     "shoes": "#16161c"
    }
-  }
+  },
+  "model": "tess"
  },
  "sir": {
-  "skin": "#e8c6a2",
+  "skin": "#f5cdb0",
   "hair": {
    "style": "quiff",
    "color": "#c9a878"
@@ -53,14 +55,10 @@
     "shoes": "#16161c"
    }
   },
-  "accessories": [
-   {
-    "kind": "glasses"
-   }
-  ]
+  "model": "teacher"
  },
  "jock": {
-  "skin": "#c98f66",
+  "skin": "#f5cdb0",
   "hair": {
    "style": "curly",
    "color": "#c9a878"
@@ -76,8 +74,6 @@
     "shoes": "#16161c"
    }
   },
-  "print": {
-   "text": "32"
-  }
+  "model": "jax"
  }
 }

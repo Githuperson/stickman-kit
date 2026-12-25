@@ -137,7 +137,7 @@ const cast = fs.existsSync(castPath) ? JSON.parse(fs.readFileSync(castPath, "utf
 const models: Record<string, unknown> = {};
 for (const c of Object.values<any>(cast ?? {})) if (c.model && !models[c.model]) {
   const p = path.join("public", "avatars", c.model, "avatar.json");
-  if (!fs.existsSync(p)) throw new Error(`avatar model "${c.model}" is not imported: run scripts/import_avatars.py ${c.model}`);
+  if (!fs.existsSync(p)) { console.warn(`avatar "${c.model}" is not imported, using the drawn outfit (python scripts/import_avatars.py --project ${dir})`); delete c.model; continue; }
   models[c.model] = JSON.parse(fs.readFileSync(p, "utf8"));
 }
 const file = shotsFile.parse({ fps: FPS, width: story.width ?? 720, height: story.height ?? 1280, shots, cast, ...(Object.keys(models).length ? { models } : {}) });

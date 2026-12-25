@@ -31,7 +31,8 @@ import json, math, os, re, sys
 
 norm = lambda s: re.sub(r"[^a-z0-9']", "", s.lower().replace("’", "'"))
 words_of = lambda t: [w for w in t.split() if norm(w)]
-MAX_SHOT = 2.2
+MAX_SHOT = 1.8
+GESTURES = ["handsOut", "point", "shrug", "handToChin", "handsOut", None]   # something to do with the arms while talking
 CYCLE = ["medium", "close", "wide", "medium", "low", "close", "two"]
 ACTIONS = {"face", "clip", "walk", "run", "tag", "talk", "hide", "look", "prop", "y"}
 
@@ -44,7 +45,7 @@ def at_word(v, base, n):
     return base + min(int(m.group(1)), n - 1)
 
 
-def camera(kind, who, people, others_in_frame):
+def camera(kind, who, people, others_in_frame, tagged=False):
     """who = (x, z, yaw, y). The frame is 9:16: a distance d shows 0.87 d studs of height and 0.49 d of width."""
     x, z, yaw, y = who
     a = max(-50, min(50, ((yaw + 180) % 360) - 180))       # never from behind the back wall
@@ -53,9 +54,9 @@ def camera(kind, who, people, others_in_frame):
         key = lambda d, u: {"u": u, "pos": [round(tx + math.sin(r) * d, 2), round(height, 2), round(tz + math.cos(r) * d, 2)], "target": [round(tx, 2), round(ty, 2), round(tz, 2)]}
         return {"fov": fov, "keys": [key(dist, 0), {**key(dist * push, 1), "ease": "linear"}]}
     if kind == "close":
-        return cam(8.0, a * 0.6, y + 4.6, y + 3.7, push=0.9)
+        return cam(8.4, a * 0.6, y + 4.8, y + 4.4, push=0.92) if tagged else cam(6.8, a * 0.6, y + 4.6, y + 3.9, push=0.88)
     if kind == "medium":
-        return cam(12.0, a * 0.8 + 8, y + 5.0, y + 3.3)
+        return cam(10.0, a * 0.8 + 8, y + 4.9, y + (4.0 if tagged else 3.5))
     if kind == "low":
         return cam(10.5, a * 0.5 - 14, y + 1.8, y + 3.6, push=0.88)
     if kind == "high":
@@ -190,7 +191,14 @@ def main():
                 who = ((fa["pos"][0] + fa["to"][0]) / 2, (fa["pos"][1] + fa["to"][1]) / 2, 0, fa.get("y", 0))
             people = [(*pos_of(a),) for a in actors]
             others = [pos_of(a) for a in actors if a["character"] != focus]
-            cam = camera(kind, who, people, others)
+            tagged = bool(fa) and any(t["style"] in ("ring", "burst", "crown", "big") for t in fa.get("tags", []))
+            cam = camera(kind, who, people, others, tagged)
+            if kind in ("low", "over"):
+                cam["roll"] = 4 if bi % 2 else -4       # a slight tilt on the dramatic angles
+            if fa and not fa.get("to") and len(fa["clips"]) == 0:
+                g = GESTURES[(bi + si) % len(GESTURES)]
+                if g and (fa.get("talk") or si % 2 == 0):
+                    fa["clips"].append({"clip": g, "at": 2})
             if fa and fa.get("to"):
                 dx, dz = fa["to"][0] - fa["pos"][0], fa["to"][1] - fa["pos"][1]
                 for k, s in zip(cam["keys"], (-0.5, 0.5)):

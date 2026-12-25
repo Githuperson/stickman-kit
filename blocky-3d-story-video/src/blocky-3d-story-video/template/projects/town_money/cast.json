@@ -1,6 +1,6 @@
 {
  "ollie": {
-  "skin": "#f0c8a0",
+  "skin": "#f5cdb0",
   "hair": {
    "style": "messy",
    "color": "#7a3a22"
@@ -20,10 +20,11 @@
     "kind": "nametag",
     "text": "OLLIE"
    }
-  ]
+  ],
+  "model": "ben"
  },
  "rich": {
-  "skin": "#f2d2b4",
+  "skin": "#f5cdb0",
   "hair": {
    "style": "quiff",
    "color": "#a8a8b0"
@@ -38,10 +39,11 @@
     "color": "#e8e6de",
     "shoes": "#16161c"
    }
-  }
+  },
+  "model": "mayor"
  },
  "lady": {
-  "skin": "#f0c8a0",
+  "skin": "#f5cdb0",
   "hair": {
    "style": "curly",
    "color": "#c8441c"
@@ -55,10 +57,11 @@
     "color": "#c8206a",
     "shoes": "#16161c"
    }
-  }
+  },
+  "model": "skye"
  },
  "coach": {
-  "skin": "#a86c44",
+  "skin": "#c98f66",
   "hair": {
    "style": "messy",
    "color": "#1c120c"
@@ -74,9 +77,6 @@
     "shoes": "#16161c"
    }
   },
-  "print": {
-   "text": "GYM",
-   "color": "#ff5a50"
-  }
+  "model": "pizza_guy"
  }
 }
